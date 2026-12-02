@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Identidade para bolos caseiros</title>
+<meta name="robots" content="noindex">
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#B4532A;--acc2:#F4D3BE;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.q b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:500 14px inherit;cursor:pointer;transition:.3s}
+.opts button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.res{margin-top:16px;border-radius:14px;padding:20px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px solid var(--line)}
+.res h4{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:4px 0 8px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.meter span{display:block;height:100%;background:var(--acc);transition:width .6s var(--ease)}
+
+</style>
+
+<style>
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:700px){.demo{grid-template-columns:1fr}}
+.ctl label{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.ctl input[type=text]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:500 16px inherit}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.sw{display:flex;gap:8px;margin-top:14px}.sw i{flex:1;height:34px;border-radius:8px;border:1px solid var(--line)}
+.prev{border-radius:16px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;transition:background .5s var(--ease),color .5s var(--ease)}
+.prev .mk{transition:all .4s var(--ease);word-break:break-word}
+.prev .sub{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;opacity:.8}
+.sizes{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.sizes div{border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Preparado para o seu negócio</span></div>
+<section class="hero">
+<div class="k">Proposta de identidade visual</div>
+<h1>Bolo caseiro vende pelo <em>cheiro</em>. A marca precisa vender antes da primeira fatia.</h1>
+<p class="lead">Você quer uma marca que represente produtos artesanais e apresente o negócio de forma consistente. Isso significa um logo, uma paleta e uma tipografia que funcionem na caixa, na etiqueta, no Instagram e no WhatsApp, sempre do mesmo jeito.</p>
+<div class="meta"><span class="chip">Logotipo</span><span class="chip">Paleta de cores</span><span class="chip">Tipografia</span><span class="chip">Até US$100</span></div>
+</section>
+<section class="obs">
+<div class="k">01 · O que entendemos</div>
+<h2>O que o seu briefing pede.</h2>
+<div class="heard"><div><b>01</b><span>Um logotipo que diga "feito em casa, com cuidado" sem parecer amador.</span></div><div><b>02</b><span>Paleta de cores e tipografia para aplicar a marca de forma consistente.</span></div><div><b>03</b><span>Uma identidade que valorize o lado artesanal dos bolos.</span></div><div><b>04</b><span>Algo que ajude a apresentar o negócio com mais profissionalismo.</span></div></div>
+</section>
+<section>
+<div class="k">02 · O desafio real</div>
+<h2>O risco não é parecer simples. É parecer igual a todo mundo.</h2>
+<p>Muitas marcas de bolo caseiro usam o mesmo rolo de massa, o mesmo cupcake e o mesmo rosa. A cliente lembra do bolo, mas não lembra de quem comprou. A identidade certa faz a pessoa reconhecer a sua caixa na mesa da festa e saber de onde ela veio.</p>
+<div class="quote">Artesanal no sabor, consistente na apresentação.</div>
+</section>
+<section>
+<div class="k">03 · Teste</div>
+<h2>Veja o seu nome em três direções.</h2>
+<p>Digite o nome do seu negócio, troque a direção e o bolo da vitrine. A marca aparece na etiqueta, no avatar e no tamanho de uma figurinha.</p>
+<div class="stage">
+<div class="demo">
+<div class="ctl">
+<label for="bn">Nome do seu negócio</label>
+<input type="text" id="bn" value="Bolos da Casa" maxlength="28">
+<label>Direção</label>
+<div class="fmt" id="bd"><button class="on">Caderno de Receitas</button><button>Vitrine da Vó</button><button>Fatia Moderna</button></div>
+<label>Bolo da vitrine</label>
+<div class="fmt" id="bk"><button class="on">Cenoura com chocolate</button><button>Fubá com goiabada</button><button>Formigueiro</button></div>
+<div class="sw" id="bs"></div>
+</div>
+<div>
+<div class="prev" id="bp"><div class="mk" id="bm"></div><div class="sub" id="bsub"></div></div>
+<div class="sizes"><div id="z1" style="width:120px;height:120px"></div><div id="z2" style="width:64px;height:64px"></div><div id="z3" style="width:36px;height:36px"></div></div>
+<p style="font-size:13px;color:var(--muted);text-align:center;margin-top:8px">Etiqueta da caixa, avatar do Instagram e figurinha: a marca precisa funcionar nos três.</p>
+</div>
+</div>
+<small>Uma prévia ilustrativa. O logotipo final é desenhado para o seu negócio.</small></div>
+</section>
+<section>
+<div class="k">04 · Três direções</div>
+<h2>Três caminhos para a sua marca.</h2>
+<p>Toque em cada uma para abrir.</p>
+<div class="dirs"><div class="dir"><h3>Caderno de Receitas<span>Afetiva</span></h3><div class="more"><p>Letra cursiva inspirada em receita escrita à mão, tons de massa assada e chocolate. Passa memória de família e cozinha de casa.</p></div></div><div class="dir"><h3>Vitrine da Vó<span>Clássica</span></h3><div class="more"><p>Serifa forte, rosa queimado e creme, um selo redondo para lacrar a caixa. Passa tradição e capricho de confeitaria.</p></div></div><div class="dir"><h3>Fatia Moderna<span>Contemporânea</span></h3><div class="more"><p>Tipografia limpa, fundo claro e um amarelo de fubá. Passa frescor e combina com fotos de celular e stories.</p></div></div></div>
+</section>
+<section class="proc">
+<div class="k">05 · Como trabalhamos</div>
+<h2>Como funciona.</h2>
+<div class="steps"><div class="step"><b>Dia 1</b><div><h4>Conversa rápida</h4><p>Um questionário curto em português sobre seus bolos, seus clientes e onde você vende.</p></div></div><div class="step"><b>Dias 2 a 3</b><div><h4>Três conceitos</h4><p>Três propostas de logotipo, uma para cada direção, aplicadas na caixa e no Instagram.</p></div></div><div class="step"><b>Dias 4 a 5</b><div><h4>Ajustes</h4><p>Refinamos a direção escolhida até ficar certa.</p></div></div><div class="step"><b>Dia 6</b><div><h4>Entrega</h4><p>Logotipo em PNG, SVG e PDF, versões horizontal e ícone, paleta com códigos de cor e tipografia, num guia de uma página.</p></div></div></div>
+</section>
+<section>
+<div class="k">06 · Portfólio</div>
+<h2>Identidades que criamos.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/259190673" target="_blank" rel="noopener noreferrer"><b>TUTTI</b><span>Identidade e embalagem para cuidados corporais</span></a><a href="https://www.behance.net/gallery/259074699" target="_blank" rel="noopener noreferrer"><b>SOFT HOUR</b><span>Identidade calorosa e acolhedora</span></a><a href="https://www.behance.net/gallery/259072731" target="_blank" rel="noopener noreferrer"><b>MELORA</b><span>Sistema de marca com paleta suave</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Identidade com tipografia serifada</span></a></div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px">Para ser transparentes: são sistemas de identidade conceituais do nosso estúdio.</p>
+</section>
+<section>
+<div class="k">07 · Investimento</div>
+<h2>Dentro do seu orçamento.</h2>
+<div class="price"><div class="tier main"><div class="k">Identidade visual</div><div class="amt">US$90</div><div class="per">6 dias</div><ul><li>3 conceitos de logotipo</li><li>Versão horizontal e ícone</li><li>Paleta de cores com códigos</li><li>Tipografia e guia de uma página</li><li>Arquivos para impressão e digital</li></ul></div></div>
+<div class="promise"><div><b>Garantia.</b> Se a direção escolhida não estiver certa, ela é refeita sem custo adicional.</div><div><b>Bônus de 48 horas.</b> Confirmando em até 48 horas, incluímos um modelo de etiqueta para a caixa de bolo, pronto para imprimir.</div></div>
+</section>
+<section class="close">
+<div class="k">A primeira decisão</div>
+<h2>Qual é o bolo que as pessoas <em>mais</em> pedem para você?</h2>
+<p class="lead" style="margin-top:18px">Responda pelo Behance e começamos pelo questionário.</p>
+<div class="sig">Mavericks Studio · Identidade de marca, packaging e conteúdo</div>
+</section>
+</div>
+<script>
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+function fmtBtns(id,n,cb){const w=document.getElementById(id);[...w.children].forEach((b,i)=>b.onclick=()=>{[...w.children].forEach((x,j)=>x.classList.toggle('on',i===j));cb(i)});}
+
+
+const D=[{bg:'#F6EBDD',fg:'#6B3A22',pal:['#F6EBDD','#6B3A22','#D98C5F','#FFFFFF'],ff:'Georgia,serif',fs:'italic',fw:'400',tt:'none',ls:'0'},
+{bg:'#F3D9DC',fg:'#8A2E3B',pal:['#F3D9DC','#8A2E3B','#F7F1E3','#3E2A20'],ff:'Georgia,serif',fs:'normal',fw:'700',tt:'uppercase',ls:'.08em'},
+{bg:'#FFF8EE',fg:'#1F1A17',pal:['#FFF8EE','#1F1A17','#F2A541','#E86A4A'],ff:'-apple-system,Segoe UI,Roboto,sans-serif',fs:'normal',fw:'800',tt:'lowercase',ls:'-.02em'}];
+const K=['Cenoura com chocolate','Fubá com goiabada','Formigueiro'];
+const KC=['#E07A2F','#E8C35A','#7A4A2E'];
+let di=0,ki=0;
+function ini(n){return n.trim().split(/\s+/).filter(w=>w.length>2).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'B';}
+function draw(){const n=document.getElementById('bn').value||'Seu nome';const d=D[di];const p=document.getElementById('bp');
+p.style.background=d.bg;p.style.color=d.fg;const m=document.getElementById('bm');m.textContent=n;
+Object.assign(m.style,{fontFamily:d.ff,fontStyle:d.fs,fontWeight:d.fw,textTransform:d.tt,letterSpacing:d.ls,fontSize:(n.length>16?'30px':'40px')});
+document.getElementById('bsub').innerHTML='Bolos caseiros &middot; '+K[ki];
+document.getElementById('bs').innerHTML=d.pal.concat([KC[ki]]).map(c=>'<i style="background:'+c+'"></i>').join('');
+[['z1',38],['z2',22],['z3',13]].forEach(([id,fs])=>{const z=document.getElementById(id);z.style.background=d.bg;z.style.color=d.fg;z.style.fontFamily=d.ff;z.style.fontWeight=d.fw;z.style.fontStyle=d.fs;z.style.fontSize=fs+'px';z.style.borderRadius=id==='z1'?'10px':'50%';z.textContent=ini(n);});}
+fmtBtns('bd',3,i=>{di=i;draw()});fmtBtns('bk',3,i=>{ki=i;draw()});
+document.getElementById('bn').addEventListener('input',draw);draw();
+
+</script>
+</body>
+</html>

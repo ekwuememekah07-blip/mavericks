@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Logótipo para a sua marca</title>
+<meta name="robots" content="noindex">
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#4A3FB8;--acc2:#DAD6F7;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.q b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:500 14px inherit;cursor:pointer;transition:.3s}
+.opts button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.res{margin-top:16px;border-radius:14px;padding:20px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px solid var(--line)}
+.res h4{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:4px 0 8px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.meter span{display:block;height:100%;background:var(--acc);transition:width .6s var(--ease)}
+
+</style>
+
+<style>
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:700px){.demo{grid-template-columns:1fr}}
+.ctl label{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.ctl input[type=text]{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:500 16px inherit}
+.ctl input[type=range]{width:100%;accent-color:var(--acc)}
+.sw{display:flex;gap:8px;margin-top:14px}.sw i{flex:1;height:34px;border-radius:8px;border:1px solid var(--line)}
+.prev{border-radius:16px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;transition:background .5s var(--ease),color .5s var(--ease)}
+.prev .mk{transition:all .4s var(--ease);word-break:break-word}
+.prev .sub{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.22em;text-transform:uppercase;margin-top:10px;opacity:.8}
+.sizes{display:flex;gap:14px;align-items:flex-end;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.sizes div{border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Preparado para a sua marca</span></div>
+<section class="hero">
+<div class="k">Proposta de logótipo</div>
+<h1>Um logótipo <em>original</em> e elegante, reconhecido à primeira vista.</h1>
+<p class="lead">Procura um logótipo profissional, moderno e criativo, com uma identidade original, elegante e fácil de reconhecer, que represente a essência do seu projeto. Também precisa de ficheiros finais de alta qualidade para digital e impressão. É exatamente isso que propomos.</p>
+<div class="meta"><span class="chip">Logótipo</span><span class="chip">Conceitos</span><span class="chip">Ficheiros digitais e impressão</span><span class="chip">Até US$100</span></div>
+</section>
+<section class="obs">
+<div class="k">01 · O que entendemos</div>
+<h2>O que o seu pedido pede de facto.</h2>
+<div class="heard"><div><b>01</b><span>Um logótipo profissional, moderno e criativo.</span></div><div><b>02</b><span>Uma identidade original e elegante, fácil de reconhecer.</span></div><div><b>03</b><span>Propostas de conceito antes da versão final.</span></div><div><b>04</b><span>Ficheiros finais de alta qualidade, para digital e impressão.</span></div></div>
+</section>
+<section>
+<div class="k">02 · O desafio real</div>
+<h2>Elegante e reconhecível nem sempre andam juntos.</h2>
+<p>Muitos logótipos elegantes usam traços finos e detalhes delicados que desaparecem num ícone pequeno ou numa capa vista de longe. Por isso desenhamos cada conceito para ser bonito em grande e continuar reconhecível em pequeno: na capa, no cartão e no perfil das redes sociais.</p>
+<div class="quote">Bonito em grande, reconhecível em pequeno.</div>
+</section>
+<section>
+<div class="k">03 · Experimente</div>
+<h2>Escreva o nome e reduza o tamanho.</h2>
+<p>Escolha uma rota, escreva o nome da sua marca ou do livro e use o cursor para ver o que acontece quando o logótipo fica pequeno.</p>
+<div class="stage">
+<div class="demo">
+<div class="ctl">
+<label for="fn">Nome da sua marca ou do livro</label>
+<input type="text" id="fn" value="A Sua Marca" maxlength="30">
+<label>Rota</label>
+<div class="fmt" id="fd"><button class="on">Editorial</button><button>Monograma</button><button>Moderna</button></div>
+<label for="fz">Teste de reconhecimento: reduza o tamanho</label>
+<input type="range" id="fz" min="10" max="56" value="44">
+<p id="fr" style="font-size:14px;color:var(--muted);margin-top:8px"></p>
+</div>
+<div>
+<div class="prev" id="fp"><div class="mk" id="fm"></div><div class="sub" id="fsub"></div></div>
+<div class="sizes"><div id="f1" style="width:150px;height:96px;font-size:13px"></div><div id="f2" style="width:64px;height:64px"></div></div>
+<p style="font-size:13px;color:var(--muted);text-align:center;margin-top:8px">Capa ou cartão impresso e ícone digital: o mesmo logótipo, legível nos dois.</p>
+</div>
+</div>
+<small>Uma pré-visualização ilustrativa. O logótipo final é desenhado à medida.</small></div>
+</section>
+<section>
+<div class="k">04 · Três direções</div>
+<h2>Três rotas de conceito.</h2>
+<p>Toque em cada uma para abrir.</p>
+<div class="dirs"><div class="dir"><h3>Editorial<span>Clássica</span></h3><div class="more"><p>Serifa itálica e um fio fino, como a assinatura de uma editora. Funciona muito bem numa capa de livro.</p></div></div><div class="dir"><h3>Monograma<span>Marca de autor</span></h3><div class="more"><p>As iniciais num monograma, com o nome completo em caixa alta. Fácil de reconhecer em pequeno e ótimo como ícone.</p></div></div><div class="dir"><h3>Moderna<span>Contemporânea</span></h3><div class="more"><p>Sem serifa geométrica, cor forte e formas simples. Clara no ecrã e memorável nas redes sociais.</p></div></div></div>
+</section>
+<section class="proc">
+<div class="k">05 · Como trabalhamos</div>
+<h2>Como trabalhamos.</h2>
+<div class="steps"><div class="step"><b>Dia 1</b><div><h4>Briefing</h4><p>Algumas perguntas sobre a marca, o livro, o público e as referências de que gosta.</p></div></div><div class="step"><b>Dias 2 a 3</b><div><h4>Conceitos</h4><p>Três propostas de conceito, uma por rota, aplicadas numa capa, num cartão e num ícone.</p></div></div><div class="step"><b>Dias 4 a 5</b><div><h4>Ajustes</h4><p>Afinamos o conceito escolhido até estar certo.</p></div></div><div class="step"><b>Dia 6</b><div><h4>Ficheiros finais</h4><p>SVG, PDF, PNG transparente e versões a cores, preto e branco, para digital e impressão.</p></div></div></div>
+</section>
+<section>
+<div class="k">06 · Portefólio</div>
+<h2>Identidades que criámos.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/259078829" target="_blank" rel="noopener noreferrer"><b>FORMAE</b><span>Identidade de marca com sistema tipográfico</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Identidade elegante com serifa</span></a><a href="https://www.behance.net/gallery/259074699" target="_blank" rel="noopener noreferrer"><b>SOFT HOUR</b><span>Identidade calma e editorial</span></a><a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener noreferrer"><b>SPIRA</b><span>Marca e sistema de cores</span></a></div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px">Para sermos transparentes: são sistemas de identidade conceptuais do nosso estúdio.</p>
+</section>
+<section>
+<div class="k">07 · Investimento</div>
+<h2>Dentro do seu orçamento.</h2>
+<div class="price"><div class="tier main"><div class="k">Logótipo</div><div class="amt">US$90</div><div class="per">6 dias</div><ul><li>3 conceitos de logótipo</li><li>Versão principal e monograma ou ícone</li><li>Cores e tipografia definidas</li><li>SVG, PDF e PNG transparente</li><li>Versões para digital e impressão</li></ul></div></div>
+<div class="promise"><div><b>Garantia.</b> Se o conceito escolhido não estiver certo, é refeito sem custo adicional.</div><div><b>Bónus de 48 horas.</b> Confirmando nas próximas 48 horas, incluímos as versões para foto de perfil e capa das redes sociais.</div></div>
+</section>
+<section class="close">
+<div class="k">A primeira decisão</div>
+<h2>O logótipo é para o <em>livro</em>, para a marca, ou para os dois?</h2>
+<p class="lead" style="margin-top:18px">Responda pelo Behance e começamos pelo briefing.</p>
+<div class="sig">Mavericks Studio · Identidade de marca, packaging e conteúdo</div>
+</section>
+</div>
+<script>
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+function fmtBtns(id,n,cb){const w=document.getElementById(id);[...w.children].forEach((b,i)=>b.onclick=()=>{[...w.children].forEach((x,j)=>x.classList.toggle('on',i===j));cb(i)});}
+
+
+const R=[{bg:'#F4EFE6',fg:'#2B2A33',ff:'Georgia,serif',fs:'italic',fw:'400',tt:'none',ls:'0',sub:'Serifa elegante, fio fino'},
+{bg:'#2B2A33',fg:'#E9D8B4',ff:'Georgia,serif',fs:'normal',fw:'400',tt:'uppercase',ls:'.18em',sub:'Monograma e logótipo em caixa alta'},
+{bg:'#EDEFF7',fg:'#3B3FD1',ff:'-apple-system,Segoe UI,Roboto,sans-serif',fs:'normal',fw:'800',tt:'none',ls:'-.03em',sub:'Sem serifa, geométrica, contemporânea'}];
+let ri=0;
+function mono(n){return n.trim().split(/\s+/).filter(w=>w.length>1).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'M';}
+function fd(){const n=document.getElementById('fn').value||'A Sua Marca';const r=R[ri];const z=+document.getElementById('fz').value;
+const p=document.getElementById('fp');p.style.background=r.bg;p.style.color=r.fg;
+const m=document.getElementById('fm');m.textContent=ri===1?mono(n):n;
+Object.assign(m.style,{fontFamily:r.ff,fontStyle:r.fs,fontWeight:r.fw,textTransform:r.tt,letterSpacing:r.ls,fontSize:z+'px'});
+document.getElementById('fsub').textContent=ri===1?n:r.sub;
+document.getElementById('fr').textContent=z<16?'Com '+z+'px, só uma forma simples continua reconhecível. É por isso que testamos cada conceito pequeno.':'Com '+z+'px a leitura está confortável.';
+const a=document.getElementById('f1');a.style.background=r.bg;a.style.color=r.fg;a.style.fontFamily=r.ff;a.style.fontStyle=r.fs;a.style.fontWeight=r.fw;a.style.textTransform=r.tt;a.style.letterSpacing=r.ls;a.style.padding='8px';a.textContent=n;
+const b=document.getElementById('f2');b.style.background=r.fg;b.style.color=r.bg;b.style.fontFamily=r.ff;b.style.fontWeight=r.fw;b.style.fontSize='22px';b.style.borderRadius='14px';b.textContent=mono(n);}
+fmtBtns('fd',3,i=>{ri=i;fd()});['fn','fz'].forEach(id=>document.getElementById(id).addEventListener('input',fd));fd();
+
+</script>
+</body>
+</html>

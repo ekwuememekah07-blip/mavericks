@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVÉRA · Identity strategy · Mavericks Studio</title>
+<style>
+:root{--bg:#F4EDE4;--ink:#2B2B2B;--mute:#6f6662;--accent:#5E1A2B;--rose:#C9959A;--card:#fffaf4;--line:#e3d8cc}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1719;--ink:#f1e8df;--mute:#b5a8a2;--accent:#d9a3ab;--rose:#C9959A;--card:#272022;--line:#3b3134}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:0 0 20px}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 18px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--accent);margin-bottom:14px}
+.lead{font-size:19px;color:var(--mute);max-width:640px}
+header{padding:28px 0;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero{padding:56px 0 80px;border:0}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card b{display:block;font-family:Georgia,serif;font-weight:400;font-size:19px;margin-bottom:6px}
+blockquote{font-family:Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.3;border-left:3px solid var(--accent);margin:28px 0 0;padding:4px 0 4px 24px}
+.demo{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+.controls input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{font:inherit;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--accent);color:#F4EDE4;border-color:var(--accent)}
+.sizes{display:flex;align-items:flex-end;gap:22px;margin-top:18px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.sizes div{text-align:center;font-size:11px;color:var(--mute)}
+.stage{background:#ebe2d7;border-radius:18px;height:420px;display:flex;align-items:flex-end;justify-content:center;gap:26px;padding-bottom:40px;transition:background .4s}
+.bottle{width:118px;height:290px;border-radius:14px 14px 18px 18px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .4s;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.bottle:before{content:"";position:absolute;top:-38px;width:44px;height:40px;border-radius:6px 6px 0 0;background:inherit;filter:brightness(.8)}
+.jar{width:130px;height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:all .4s;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dir{cursor:pointer}
+.dir .more{display:none;margin-top:12px;color:var(--mute);font-size:15px}
+.dir.open .more{display:block}
+.dir .sym{height:110px;display:flex;align-items:center;justify-content:center;background:#5E1A2B;border-radius:10px;margin-bottom:16px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps li{list-style:none;counter-increment:s;padding:18px 20px 18px 64px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:20px;top:17px;font-family:Georgia,serif;color:var(--accent);font-size:20px}
+.steps{padding:0;margin:0}
+a{color:var(--accent)}
+.proof a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:Georgia,serif;font-size:20px}
+.proof a span{float:right;font-family:inherit;font-size:13px;color:var(--mute)}
+.tier{position:relative}
+.tier.best{border:2px solid var(--accent)}
+.price{font-family:Georgia,serif;font-size:42px;margin:6px 0}
+.tier ul{padding-left:18px;color:var(--mute);margin:10px 0 0}
+.note{margin-top:20px;padding:18px 22px;border-radius:12px;background:var(--accent);color:#F4EDE4}
+.note b{font-weight:600}
+footer{padding:80px 0 60px;text-align:center}
+footer .q{font-family:Georgia,serif;font-size:clamp(26px,4vw,38px);max-width:720px;margin:0 auto 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span>Mavericks Studio</span><span>For AVÉRA</span></header>
+
+<section class="hero">
+<div class="eyebrow">Visual identity strategy</div>
+<h1>The accent is the brand.<br><em style="color:var(--accent)">Let it be the symbol.</em></h1>
+<p class="lead">Most luxury skincare marks reach for a leaf, a petal or a drop. You asked us to avoid exactly that. The answer is already in your name: one acute accent over the E. Below is how we would build a quiet, Swiss-disciplined identity around it, and a live test you can try.</p>
+</section>
+
+<section>
+<div class="eyebrow">What we heard</div>
+<h2>Your brief, in four lines</h2>
+<div class="grid4">
+<div class="card"><b>Luxury through restraint</b>Elegant, feminine and simple, with Swiss modernism doing the work, not ornament.</div>
+<div class="card"><b>A mark that survives small</b>Wordmark plus abstract symbol, recognisable on a cap, a favicon, a sample sachet.</div>
+<div class="card"><b>No beauty clichés</b>No florals, no generic leaves or drops. Distinctive and timeless instead.</div>
+<div class="card"><b>A full system</b>Burgundy, muted rose, ivory, charcoal; type, guidelines, packaging, mockups and source files.</div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">The real problem</div>
+<h2>Minimal skincare all starts to look the same</h2>
+<p class="lead">Thin sans serif, beige bottle, lots of white space. It reads premium, but it does not read as <em>anyone</em>. Swiss design gives AVÉRA discipline; it still needs one owned shape that a customer can spot from across a counter.</p>
+<blockquote>Restraint makes it luxurious. One owned detail makes it AVÉRA.</blockquote>
+</section>
+
+<section>
+<div class="eyebrow">Try it</div>
+<h2>The small-size test</h2>
+<div class="demo">
+<div class="controls">
+<label for="nm" style="font-size:14px;color:var(--mute)">Brand name</label>
+<input id="nm" value="AVÉRA" maxlength="14">
+<div class="tabs" id="tabs">
+<button class="on" data-d="0">Acute</button><button data-d="1">Aperture</button><button data-d="2">Meridian</button>
+</div>
+<p id="desc" style="color:var(--mute);margin:0"></p>
+<div class="sizes">
+<div><svg id="s64" width="64" height="64"></svg><br>64 px</div>
+<div><svg id="s32" width="32" height="32"></svg><br>32 px</div>
+<div><svg id="s16" width="16" height="16"></svg><br>16 px</div>
+<div style="flex:1;text-align:left"><span id="wm" class="serif" style="font-size:26px;letter-spacing:.32em;color:var(--ink)">AVÉRA</span><br>wordmark</div>
+</div>
+</div>
+<div class="stage" id="stage">
+<div class="bottle" id="b1"><svg id="bs" width="46" height="46"></svg><span id="bw" style="margin-top:14px;font-size:10px;letter-spacing:.32em">AVÉRA</span></div>
+<div class="jar" id="j1"><svg id="js" width="34" height="34"></svg></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">Three directions</div>
+<h2>Click to open each route</h2>
+<div class="dirs">
+<div class="card dir"><div class="sym"><svg width="70" height="70" viewBox="0 0 100 100"><path d="M38 78 L62 22" stroke="#F4EDE4" stroke-width="9" stroke-linecap="square"/></svg></div><b>01 · Acute</b>The accent mark lifted out of the name and set on a strict angle.<div class="more">One stroke, cut at the exact angle of the É. It works as an embossed cap mark, a seal on tissue paper and a 16 px icon. The wordmark is spaced wide in a neo-grotesk, burgundy on ivory. Most ownable, simplest to protect.</div></div>
+<div class="card dir"><div class="sym"><svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 84 V48 A26 26 0 0 1 76 48 V84" fill="none" stroke="#F4EDE4" stroke-width="9"/></svg></div><b>02 · Aperture</b>The A reduced to an arch: a doorway, a mirror, a bottle shoulder.<div class="more">An abstract arch built on a Swiss grid. Feminine through curve, not decoration. It frames product photography and becomes the window shape on the carton. Softest of the three, very strong on packaging.</div></div>
+<div class="card dir"><div class="sym"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#F4EDE4" stroke-width="7"/><path d="M14 50 H86" stroke="#C9959A" stroke-width="7"/></svg></div><b>03 · Meridian</b>A circle split by one horizontal line: balance, the skin's surface.<div class="more">Geometric and calm, close to classic Swiss poster work. The line becomes a system device across labels, the website and campaign layouts, with muted rose as the single accent. Most editorial, best for a wide range.</div></div>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">Process</div>
+<h2>How we would run it</h2>
+<ol class="steps">
+<li><b>Discovery (day 1).</b> Short questionnaire: product range, price point, where AVÉRA sells, competitors you admire or want to avoid.</li>
+<li><b>Three concepts (day 5).</b> Each with wordmark, symbol, palette and one bottle mockup, so you judge them in context.</li>
+<li><b>Refine (days 6 to 9).</b> Two rounds on the chosen route: kerning, symbol angle, small-size checks, colour values in CMYK, Pantone and HEX.</li>
+<li><b>System and packaging (days 10 to 14).</b> Guidelines PDF, typography, packaging artwork on your dieline, mockups and presentation.</li>
+<li><b>Handover.</b> AI, EPS, SVG and PDF source files, logo variations, and a short usage guide for your team.</li>
+</ol>
+</section>
+
+<section>
+<div class="eyebrow">Proof</div>
+<h2>Identity systems from our studio</h2>
+<p class="lead" style="margin-bottom:12px">Concept systems built to the same standard we would bring to AVÉRA.</p>
+<div class="proof">
+<a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener">LUMINA <span>Beauty identity</span></a>
+<a href="https://www.behance.net/gallery/259072731" target="_blank" rel="noopener">MELORA <span>Skincare and packaging</span></a>
+<a href="https://www.behance.net/gallery/259078829" target="_blank" rel="noopener">FORMÆ <span>Minimal identity</span></a>
+<a href="https://www.behance.net/gallery/259074699" target="_blank" rel="noopener">SOFT HOUR <span>Wellness brand</span></a>
+<a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener">SPIRA <span>Brand system</span></a>
+</div>
+</section>
+
+<section>
+<div class="eyebrow">Investment</div>
+<h2>Two ways to start</h2>
+<div class="grid4" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card tier"><b>Identity</b><div class="price">$300</div>Logo, wordmark and symbol, palette, typography, brand guidelines, all source files.<ul><li>3 concepts, 2 revision rounds</li><li>Ready in 9 working days</li></ul></div>
+<div class="card tier best"><b>Identity + packaging</b><div class="price">$450</div>Everything in Identity, plus packaging for up to 3 products and a full mockup presentation.<ul><li>Artwork set up on your dielines</li><li>Ready in 14 working days</li></ul></div>
+</div>
+<div class="note"><b>Guarantee:</b> if a concept is not right, it is reworked at no extra cost until it is. <b>48-hour bonus:</b> confirm within 48 hours and we add 3 launch social media templates in the AVÉRA system, free.</div>
+</section>
+
+<footer>
+<p class="q">Which product will customers meet first: a serum, a cream, or a full routine?</p>
+<p style="color:var(--mute)">Mavericks Studio</p>
+</footer>
+</div>
+
+<script>
+var D=[
+ {n:"Acute",d:"The É accent lifted into a single angled stroke.",bg:"#F4EDE4",bot:"#5E1A2B",fg:"#F4EDE4",jar:"#C9959A",
+  s:function(c){return '<path d="M38 78 L62 22" stroke="'+c+'" stroke-width="10" stroke-linecap="square"/>'}},
+ {n:"Aperture",d:"The A reduced to an arch on a Swiss grid.",bg:"#efe3dc",bot:"#C9959A",fg:"#5E1A2B",jar:"#F4EDE4",
+  s:function(c){return '<path d="M24 86 V48 A26 26 0 0 1 76 48 V86" fill="none" stroke="'+c+'" stroke-width="10"/>'}},
+ {n:"Meridian",d:"A circle split by one line: balance and surface.",bg:"#e6ddd3",bot:"#2B2B2B",fg:"#F4EDE4",jar:"#5E1A2B",
+  s:function(c){return '<circle cx="50" cy="50" r="31" fill="none" stroke="'+c+'" stroke-width="8"/><path d="M12 50 H88" stroke="#C9959A" stroke-width="8"/>'}}
+];
+var cur=0;
+function svg(el,inner){el.setAttribute('viewBox','0 0 100 100');el.innerHTML=inner}
+function draw(){
+ var d=D[cur],name=(document.getElementById('nm').value||'AVÉRA').toUpperCase();
+ var ink=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#5E1A2B';
+ ['s64','s32','s16'].forEach(function(id){svg(document.getElementById(id),d.s(ink))});
+ document.getElementById('wm').textContent=name;
+ document.getElementById('desc').textContent=d.d;
+ document.getElementById('stage').style.background=d.bg;
+ var b=document.getElementById('b1');b.style.background=d.bot;b.style.color=d.fg;
+ svg(document.getElementById('bs'),d.s(d.fg));
+ document.getElementById('bw').textContent=name;
+ var j=document.getElementById('j1');j.style.background=d.jar;
+ svg(document.getElementById('js'),d.s(d.jar==="#F4EDE4"?"#5E1A2B":"#F4EDE4"));
+}
+document.getElementById('tabs').addEventListener('click',function(e){
+ var t=e.target.closest('button');if(!t)return;cur=+t.dataset.d;
+ [].forEach.call(this.children,function(x){x.classList.toggle('on',x===t)});draw();
+});
+document.getElementById('nm').addEventListener('input',draw);
+[].forEach.call(document.querySelectorAll('.dir'),function(el){el.addEventListener('click',function(){el.classList.toggle('open')})});
+draw();
+</script>
+</body>
+</html>

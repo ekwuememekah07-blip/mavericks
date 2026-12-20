@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Zing Studios</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#E2492A;--acc2:#F7D2C7;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:240px;padding:18px;border-radius:14px;background:linear-gradient(#2a2622,#1a1714);transition:filter .3s}
+.shot{width:42px;height:120px;border-radius:9px 9px 6px 6px;position:relative;display:flex;align-items:center;justify-content:center;transition:all .5s var(--ease)}
+.shot:before{content:'';position:absolute;top:-12px;left:9px;right:9px;height:14px;border-radius:4px 4px 0 0;background:#111}
+.shot i{font:700 10px/1 ui-monospace,monospace;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
+.c1{background:#0b0b0b;color:#b7ff00}.c2{background:#101010;color:#ff2bd6}.c3{background:#0d0d14;color:#29e7ff}.c4{background:#121212;color:#ffd400}
+.ours{width:46px;height:126px;background:var(--z,#F4F1EA);color:#0e0e0e}
+.ours i{font:800 11px/1 Georgia,serif;letter-spacing:.02em}
+.ours b{position:absolute;bottom:10px;left:6px;right:6px;height:5px;border-radius:3px;background:var(--zb,#FF4B2B)}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px}
+.ctl input{flex:1;min-width:180px;accent-color:var(--acc)}
+.read{margin-top:12px;font-size:15px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Zing Studios</span></div>
+
+<section class="hero">
+<div class="k">A packaging proposal for Zing Studios</div>
+<h1>A 60 ml shot has to <em>win</em> the shelf from three metres away.</h1>
+<p class="lead">You are launching an energy shot where music, culture and function meet. The category already shouts in black and neon. So the brand that wins is the one people can spot, and then want to be seen holding.</p>
+<div class="meta"><span class="chip">Brand identity</span><span class="chip">Multi-SKU packaging</span><span class="chip">Shelf mockups</span><span class="chip">Print-ready files</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>Several creative directions for identity and packaging, not one safe answer.</span></div><div><b>02</b><span>A clear order on a tiny label: benefit, function claim, then flavour.</span></div><div><b>03</b><span>A system that holds across SKUs, so each flavour feels new but the brand stays one.</span></div><div><b>04</b><span>Real shelf visuals and print-ready files on your dielines.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Small packs fail when they copy the big cans.</h2>
+<p>Most energy shots shrink an energy-drink can and add more neon. On a 60 ml bottle that turns into noise. We start with one shape or colour the category does not own, then build the type, the SKU code and the claims around it. Music gives us a language the shelf has not used yet: track numbers, sleeves, set times.</p>
+<div class="quote">Own one thing the category does not, then repeat it on every SKU.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Try the three-metre test.</h2>
+<p>Pick a colour for our shot, then drag the slider to step back from the shelf.</p>
+<div class="stage"><div class="shelf" id="sh">
+<div class="shot c1"><i>VOLT</i></div><div class="shot c2"><i>SURGE</i></div><div class="shot c3"><i>BOLT</i></div>
+<div class="shot ours" id="ours"><i>TRACK 01</i><b></b></div>
+<div class="shot c4"><i>RUSH</i></div><div class="shot c1"><i>AMP</i></div></div>
+<div class="ctl"><small>Step back from the shelf</small><input type="range" id="dist" min="0" max="100" value="0"></div>
+<div class="ctl"><button class="btn" data-v="cream">Cream sleeve</button><button class="btn" data-v="red">Signal red</button><button class="btn" data-v="black">Category black</button></div>
+<p class="read" id="rd">At arm's length, every shot is readable.</p>
+<small>An illustrative shelf, not your brand. The real test uses your dielines and competitor set.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Three directions we would explore.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Track Listing<span>Music-led</span></h3><div class="more"><p>Each SKU is a numbered track. Bold numerals, a sleeve-like label and a run time instead of a flavour name in big type. Feels like merch, sells like a drink.</p></div></div><div class="dir"><h3>Signal<span>Colour-led</span></h3><div class="more"><p>One loud colour the category does not use, held on every SKU, with flavour shown in a single band. Built to be spotted from the aisle and in a hand on stage.</p></div></div><div class="dir"><h3>Backstage Pass<span>Culture-led</span></h3><div class="more"><p>Lanyard and wristband cues, die-cut shapes and a stamp system for drops and artist collabs. Made for limited runs and celebrity partners.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Days 1-2</b><div><h4>Category audit</h4><p>Shelf map of the top competitors, with the clichés marked as off limits.</p></div></div><div class="step"><b>Days 3-6</b><div><h4>Three directions</h4><p>Identity and a hero SKU for each route, shown on a realistic shelf.</p></div></div><div class="step"><b>Days 7-11</b><div><h4>One system</h4><p>The chosen route across all SKUs: type, colour code, claim order and 3D mockups.</p></div></div><div class="step"><b>Days 12-14</b><div><h4>Production</h4><p>Print-ready artwork on your dielines, checked for bleed, CMYK and legal copy.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Packaging and identity we have made.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260211553" target="_blank" rel="noopener noreferrer"><b>UMBRA</b><span>Perfume identity, packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener noreferrer"><b>SPIRA</b><span>Four-product haircare family: mark, cap colour code, labels</span></a><a href="https://www.behance.net/gallery/260060445" target="_blank" rel="noopener noreferrer"><b>WRENMOOR</b><span>Botanical perfumery identity and packaging</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Clear pricing.</h2>
+<div class="price"><div class="tier"><div class="k">Directions</div><div class="amt">$450</div><div class="per">identity + hero SKU</div><ul><li>Category audit</li><li>3 creative directions</li><li>Hero SKU for each</li><li>Shelf mockups</li></ul></div><div class="tier main"><div class="k">Full launch</div><div class="amt">$1,200</div><div class="per">up to 4 SKUs</div><ul><li>Everything in Directions</li><li>Full SKU system</li><li>3D product renders</li><li>Print-ready files on your dielines</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a round misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add a 10-second animated pack shot for launch socials, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Is the shot sold more in <em>gyms</em>, or at gigs and festivals?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start with the category audit this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const sh=document.getElementById('sh'),o=document.getElementById('ours'),rd=document.getElementById('rd');let v='cream';
+const C={cream:['#F4F1EA','#FF4B2B'],red:['#FF4B2B','#0e0e0e'],black:['#0d0d0d','#b7ff00']};
+function up(){const d=+document.getElementById('dist').value;sh.style.filter='blur('+(d/28)+'px)';
+o.style.setProperty('--z',C[v][0]);o.style.setProperty('--zb',C[v][1]);o.style.color=v=='black'?'#b7ff00':'#0e0e0e';
+rd.textContent=d<35?"At arm's length, every shot is readable.":(v=='black'?'From the aisle, the black shot melts into the wall of neon.':'From the aisle, only one shot still reads as a shape: the one that broke the category colour.');}
+document.getElementById('dist').oninput=up;document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{v=b.dataset.v;up();});up();
+
+</script>
+</body>
+</html>

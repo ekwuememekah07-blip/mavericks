@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Social Noon</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#D9822B;--acc2:#F6DEC6;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.tl{display:flex;height:56px;border-radius:12px;overflow:hidden;margin-top:6px}
+.tl div{display:flex;align-items:center;justify-content:center;font:600 12px ui-monospace,monospace;color:#fff;transition:flex .5s var(--ease)}
+.ret{height:120px;display:flex;align-items:flex-end;gap:3px;margin-top:18px}
+.ret span{flex:1;background:var(--acc);border-radius:3px 3px 0 0;transition:height .5s var(--ease);opacity:.85}
+.opts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.read{margin-top:12px;font-size:15px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Social Noon</span></div>
+
+<section class="hero">
+<div class="k">A creative proposal for Social Noon</div>
+<h1>Half design, half video, and every brand in its <em>own</em> voice.</h1>
+<p class="lead">Your clients range from hotels to B2B tech, in India and the US. The designer you hire has to switch visual language between brands every hour, and still test three versions instead of one.</p>
+<div class="meta"><span class="chip">Social and ads</span><span class="chip">Brand identity</span><span class="chip">Reels and short-form ads</span><span class="chip">AI-assisted</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>Posts, carousels, stories and ad sets across many client brands.</span></div><div><b>02</b><span>Logos, palettes, guidelines and templates when a brand needs building.</span></div><div><b>03</b><span>Reels and short ads: hooks, pacing, captions, sound and motion.</span></div><div><b>04</b><span>Fast iterations from performance feedback.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Agencies slow down when every brand starts from zero.</h2>
+<p>The fix is a small kit per client: colours, type, three layouts, a caption style and a motion preset. Once that exists, a new post takes minutes and stays on brand, and the time saved goes into testing more ideas.</p>
+<div class="quote">A small kit per client turns hours into minutes.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Same post, three openings.</h2>
+<p>Pick an opening for a hotel Reel and see how retention responds.</p>
+<div class="stage"><div class="opts2" id="hk"></div>
+<div class="tl" id="tl"></div>
+<div class="ret" id="ret"></div>
+<p class="read" id="rd"></p>
+<small>Illustrative retention curves, not real data. On your account we read the real ones every week.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>What we bring.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Client kits<span>Design</span></h3><div class="more"><p>A small brand kit per client so posts and ads stay consistent and fast.</p></div></div><div class="dir"><h3>Short-form<span>Video</span></h3><div class="more"><p>Reels and video ads with hooks, captions, sound and simple motion.</p></div></div><div class="dir"><h3>Identity when needed<span>Branding</span></h3><div class="more"><p>Logos, palettes and guidelines for new clients, built from research.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How a week would run.</h2>
+<div class="steps"><div class="step"><b>Monday</b><div><h4>Briefs</h4><p>Briefs and numbers from your strategists.</p></div></div><div class="step"><b>Tue-Wed</b><div><h4>Make</h4><p>Statics and edits in three versions each.</p></div></div><div class="step"><b>Thursday</b><div><h4>Test</h4><p>Variants go live; we watch the data.</p></div></div><div class="step"><b>Friday</b><div><h4>Improve</h4><p>Winners pushed further, kits updated.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at now.</h2>
+<div class="proof"><a href="https://canva.link/2jljwx5sollig56" target="_blank" rel="noopener noreferrer"><b>Design portfolio</b><span>100+ pages of social graphics and carousels</span></a><a href="https://drive.google.com/drive/folders/1Ai9JkQWEWanr-aLVxhB1hwZZVsrPmrzp?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Video portfolio</b><span>Reels, TikToks and Shorts across brands</span></a><a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener noreferrer"><b>SPIRA</b><span>Four-product haircare family: mark, cap colour code, labels</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Within your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Full-time</div><div class="amt">$350</div><div class="per">per month</div><ul><li>Design and video</li><li>All client brands</li><li>Your tools and hours</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If an edit misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we build a brand kit for your first two clients in week one, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which client needs <em>new</em> creative most this month?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start with a test brief.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const O=[{"n": "Lobby wide shot", "k": 4, "f": 5, "seg": [["LOBBY", 4, "#999"], ["ROOMS", 8, "#b07a4a"], ["OFFER", 5, "#D9822B"], ["CTA", 3, "#D9822B"]], "r": "Wide lobby shot first: looks nice, scrolls past."}, {"n": "POV moment", "k": 10, "f": 12, "seg": [["POV: CHECK-IN", 3, "#D9822B"], ["ROOMS", 8, "#b07a4a"], ["OFFER", 6, "#D9822B"], ["CTA", 3, "#D9822B"]], "r": "POV moment: the viewer is already inside."}, {"n": "Price on screen", "k": 8, "f": 10, "seg": [["FROM $89", 3, "#D9822B"], ["ROOMS", 8, "#b07a4a"], ["PROOF", 6, "#D9822B"], ["CTA", 3, "#D9822B"]], "r": "Offer first: works best for paid, less for organic."}];const hk=document.getElementById('hk');let cur=0;
+O.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=o.n;b.onclick=()=>{cur=i;draw();};hk.appendChild(b);});
+function draw(){const o=O[cur];document.getElementById('tl').innerHTML=o.seg.map(s=>'<div style="flex:'+s[1]+';background:'+s[2]+'">'+s[0]+'</div>').join('');
+const r=document.getElementById('ret');r.innerHTML='';for(let t=0;t<30;t++){const v=Math.max(6,100*Math.exp(-t/o.k)+o.f);const s=document.createElement('span');s.style.height=v+'%';r.appendChild(s);}
+document.getElementById('rd').textContent=o.r;}
+draw();
+</script>
+</body>
+</html>

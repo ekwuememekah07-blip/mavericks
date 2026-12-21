@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Stanley Live</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#E0A800;--acc2:#FBEFC4;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.th{container-type:inline-size;position:relative;margin:0 auto;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#1d2b44,#0b0f18);transition:width .3s}
+.face{position:absolute;right:6%;bottom:0;width:38%;height:85%;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 35%,#e9b48c 0 28%,#2b2b2b 29% 100%)}
+.ttl{position:absolute;left:5%;top:12%;width:52%;font:900 11cqw/1 Impact,Arial Black,sans-serif;color:#fff;text-transform:uppercase}
+.ttl em{font-style:normal;color:#ffd21f}.ctl{display:flex;gap:12px;align-items:center;margin-top:14px}.ctl input{flex:1;accent-color:var(--acc)}.read{margin-top:10px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Stanley Live</span></div>
+
+<section class="hero">
+<div class="k">A thumbnail proposal for Stanley Live</div>
+<h1>A face, a few <em>words</em>, and the story around it.</h1>
+<p class="lead">You run a reaction and commentary channel with 60K+ subscribers and need one or two thumbnails a day. You send the concept. The job is to build it by hand, in your style, so it reads in a second on a phone.</p>
+<div class="meta"><span class="chip">1-2 a day</span><span class="chip">Hand-built photo manipulation</span><span class="chip">No AI images</span><span class="chip">Your style</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is asking for.</h2>
+<div class="heard"><div><b>01</b><span>A steady thumbnail artist for 1-2 thumbnails a day.</span></div><div><b>02</b><span>Your concept for each video, brought to life in your style.</span></div><div><b>03</b><span>Your face in the middle or on the right, the story around it.</span></div><div><b>04</b><span>High-quality photo manipulation built by hand, no AI images.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Thumbnails win or lose at phone size.</h2>
+<p>At full size, everything looks fine. At phone size, only a clear face, one story element and a few big words survive. We cut out cleanly, push the expression, keep the story to one idea and test every thumbnail small before it goes out.</p>
+<div class="quote">If it does not read at phone size, it does not get clicked.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Shrink it to phone size.</h2>
+<p>Pick a word count, then drag the slider down.</p>
+<div class="stage"><div class="th" id="th" style="width:100%"><div class="face"></div><div class="ttl" id="tt"></div></div>
+<div class="ctl"><small>Shrink to phone size</small><input type="range" id="sz" min="22" max="100" value="100"></div>
+<div class="ctl"><button class="btn" data-w="2">2 words</button><button class="btn" data-w="4">4 words</button><button class="btn" data-w="9">9 words</button></div>
+<p class="read" id="rd"></p></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>What you get.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Clean cut-outs<span>Photoshop</span></h3><div class="more"><p>Hand masking, hair detail, matched light and colour.</p></div></div><div class="dir"><h3>Story around you<span>Composition</span></h3><div class="more"><p>The story element placed so the eye goes face, then story, then words.</p></div></div><div class="dir"><h3>Daily rhythm<span>Speed</span></h3><div class="more"><p>Concept in, thumbnail back the same day.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How a day would run.</h2>
+<div class="steps"><div class="step"><b>Morning</b><div><h4>Concept</h4><p>Your concept and video title in.</p></div></div><div class="step"><b>+3 hours</b><div><h4>Draft</h4><p>First version at full and phone size.</p></div></div><div class="step"><b>+1 hour</b><div><h4>Tweak</h4><p>Your notes applied.</p></div></div><div class="step"><b>Same day</b><div><h4>Final</h4><p>PNG ready to upload.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Visual work you can look at.</h2>
+<div class="proof"><a href="https://canva.link/2jljwx5sollig56" target="_blank" rel="noopener noreferrer"><b>Design portfolio</b><span>100+ pages of social graphics and carousels</span></a><a href="https://www.behance.net/gallery/260211553" target="_blank" rel="noopener noreferrer"><b>UMBRA</b><span>Perfume identity, 3D renders in Blender</span></a><a href="https://drive.google.com/drive/folders/1Ai9JkQWEWanr-aLVxhB1hwZZVsrPmrzp?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Video portfolio</b><span>Reels, TikToks and Shorts across brands</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Within your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Monthly</div><div class="amt">$500</div><div class="per">per month</div><ul><li>Up to 45 thumbnails</li><li>Same-day delivery</li><li>Hand-built, no AI images</li></ul></div><div class="tier"><div class="k">Trial</div><div class="amt">Free</div><div class="per">1 thumbnail</div><ul><li>Your next concept</li><li>Built in your style</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and the first 3 thumbnails are free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which upcoming video should be our <em>free</em> test?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and send one concept.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+let w=2;const T={2:'He <em>lied</em>',4:'He lied <em>on live</em> TV',9:'Why this streamer lied to everyone on live TV last night'};
+function up(){const s=+document.getElementById('sz').value;document.getElementById('th').style.width=s+'%';document.getElementById('tt').innerHTML=T[w];document.getElementById('rd').textContent=s<40?(w<=4?'At phone size the face and a few big words still read.':'At phone size nine words become a grey smudge.'):'Full size, everything looks fine. The real test is small.';}
+document.getElementById('sz').oninput=up;document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{w=+b.dataset.w;up();});up();
+</script>
+</body>
+</html>

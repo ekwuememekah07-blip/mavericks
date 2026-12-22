@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Good Fortune Agency</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#9C7A3C;--acc2:#EFE4CC;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.tl{display:flex;height:56px;border-radius:12px;overflow:hidden;margin-top:6px}
+.tl div{display:flex;align-items:center;justify-content:center;font:600 12px ui-monospace,monospace;color:#fff;transition:flex .5s var(--ease)}
+.ret{height:120px;display:flex;align-items:flex-end;gap:3px;margin-top:18px}
+.ret span{flex:1;background:var(--acc);border-radius:3px 3px 0 0;transition:height .5s var(--ease);opacity:.85}
+.opts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.read{margin-top:12px;font-size:15px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Good Fortune Agency</span></div>
+
+<section class="hero">
+<div class="k">A creative proposal for Good Fortune Agency</div>
+<h1>Faith-based stories, told with <em>quiet</em> craft.</h1>
+<p class="lead">You want AI graphics and video every day, a podcast, and a 30-minute guided audio experience with Hebrew words, a Shabbat-inspired musical direction and a remote singer. That is one role that needs taste, sound and care for the subject.</p>
+<div class="meta"><span class="chip">AI video and image</span><span class="chip">Podcast and audio</span><span class="chip">ElevenLabs voice</span><span class="chip">Short-form social</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>Daily AI graphics and short videos for TikTok, Reels, Shorts and Facebook.</span></div><div><b>02</b><span>A 30-minute guided audio piece with voice, music and ambience.</span></div><div><b>03</b><span>Podcast production, from recording to sound design.</span></div><div><b>04</b><span>A pronunciation guide for Hebrew names, and files kept in your accounts.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Quiet holds attention longer than loud.</h2>
+<p>Biblical stories work best when the narration is close and calm, with room around the words. We direct AI voice line by line, mark every Hebrew name in a pronunciation sheet, and let music and silence do the lifting. The same story then becomes short social cuts.</p>
+<div class="quote">Close voice, open space, every name said right.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Same story, three openings.</h2>
+<p>Pick an opening for a 30-second social cut.</p>
+<div class="stage"><div class="opts2" id="hk"></div>
+<div class="tl" id="tl"></div>
+<div class="ret" id="ret"></div>
+<p class="read" id="rd"></p>
+<small>Illustrative retention curves, not real data. On your account we read the real ones every week.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>What we bring.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Daily social<span>AI video</span></h3><div class="more"><p>Graphics and short videos made fresh each day, with hooks and captions.</p></div></div><div class="dir"><h3>Audio<span>Podcast and guided piece</span></h3><div class="more"><p>Recording, AI narration, music, ambience and mix.</p></div></div><div class="dir"><h3>Systems<span>Your accounts</span></h3><div class="more"><p>Every file, prompt and setting kept in accounts you own, with a walkthrough.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How the pilot would run.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>Brief</h4><p>Story, tone and names.</p></div></div><div class="step"><b>Day 2</b><div><h4>Voice</h4><p>Narration and pronunciation guide.</p></div></div><div class="step"><b>Day 3</b><div><h4>Picture</h4><p>AI visuals and edit.</p></div></div><div class="step"><b>Day 4</b><div><h4>Sound</h4><p>Music, ambience, final mix.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://drive.google.com/file/d/1a3yx3O9gpl8FGEsDZQHYT9pw-tNZBXsI" target="_blank" rel="noopener noreferrer"><b>AI video reel</b><span>Our hybrid AI production pipeline in motion</span></a><a href="https://drive.google.com/drive/folders/1Ai9JkQWEWanr-aLVxhB1hwZZVsrPmrzp?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Video portfolio</b><span>Reels, TikToks and Shorts across brands</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a><a href="https://www.behance.net/gallery/260339155" target="_blank" rel="noopener noreferrer"><b>TEMPER</b><span>Wellness protein brand: pouch packaging and 3D renders</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Simple rates.</h2>
+<div class="price"><div class="tier main"><div class="k">Full-time</div><div class="amt">$1,800</div><div class="per">per month</div><ul><li>Daily social and podcast</li><li>Guided audio work</li><li>Artist costs passed on at cost</li></ul></div><div class="tier"><div class="k">Pilot</div><div class="amt">Your rate</div><div class="per">90 seconds</div><ul><li>As in your process</li><li>Narration + visuals</li><li>Delivered in 4 days</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we deliver a Hebrew pronunciation guide for your first 50 names, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which story should the <em>pilot</em> tell?</h2>
+<p class="lead" style="margin-top:18px">Reply by email and we will send the audio samples.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const O=[{"n": "Title card", "k": 5, "f": 6, "seg": [["TITLE", 4, "#999"], ["BODY", 8, "#9C7A3C"], ["PAYOFF", 5, "#9C7A3C"], ["CTA", 3, "#9C7A3C"]], "r": "A title card first: people scroll past before the story starts."}, {"n": "A whispered line", "k": 11, "f": 12, "seg": [["VOICE", 3, "#9C7A3C"], ["BODY", 8, "#9C7A3C"], ["PAYOFF", 6, "#9C7A3C"], ["CTA", 3, "#9C7A3C"]], "r": "One quiet line of scripture over a still image. People lean in."}, {"n": "A question", "k": 9, "f": 10, "seg": [["QUESTION", 3, "#9C7A3C"], ["BODY", 8, "#9C7A3C"], ["PAYOFF", 6, "#9C7A3C"], ["CTA", 3, "#9C7A3C"]], "r": "A question on screen, then the story answers it."}];const hk=document.getElementById('hk');let cur=0;
+O.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=o.n;b.onclick=()=>{cur=i;draw();};hk.appendChild(b);});
+function draw(){const o=O[cur];document.getElementById('tl').innerHTML=o.seg.map(s=>'<div style="flex:'+s[1]+';background:'+s[2]+'">'+s[0]+'</div>').join('');
+const r=document.getElementById('ret');r.innerHTML='';for(let t=0;t<30;t++){const v=Math.max(6,100*Math.exp(-t/o.k)+o.f);const s=document.createElement('span');s.style.height=v+'%';r.appendChild(s);}
+document.getElementById('rd').textContent=o.r;}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Studio Coined</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#B8865B;--acc2:#F1E3D3;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.stage{height:260px;border-radius:14px;background:#111;position:relative;overflow:hidden}
+.obj{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:0!important;transform:translate(-50%,-50%);border-radius:50%;transition:background .2s}
+.cyl{border-radius:18px;width:110px;height:170px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}.ctl input{flex:1;min-width:160px;accent-color:var(--acc)}
+.read{margin-top:10px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Studio Coined</span></div>
+
+<section class="hero">
+<div class="k">An AI production proposal for Studio Coined</div>
+<h1>AI product shots where the label is <em>always</em> right.</h1>
+<p class="lead">You make campaign stills and product films for DTC brands. In that world taste is the first filter, but product accuracy is the second. One warped label and the whole set is unusable. Our workflow is built around that one risk.</p>
+<div class="meta"><span class="chip">Kling and Seedance</span><span class="chip">Nano Banana</span><span class="chip">Beauty, fragrance, beverage</span><span class="chip">Prompts and files handed over</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>AI product images and 10-30 second product films from your direction.</span></div><div><b>02</b><span>Variations: new scenes, colours and flavours, product exactly right.</span></div><div><b>03</b><span>Labels, shapes and details consistent in every shot.</span></div><div><b>04</b><span>Final prompts and project files with every delivery.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Lock the product, then play with the world.</h2>
+<p>We never ask a model to invent the product. We build a clean product plate first, from a 3D model or a packshot, then generate the world around it and composite the label back on. That is how fragrance glass and small type stay sharp across 20 variations.</p>
+<div class="quote">Lock the product, generate the world.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Same product, three materials.</h2>
+<p>Move the light and switch the material.</p>
+<div class="stage"><div class="stage"><div class="obj" id="ob"></div></div>
+<div class="ctl"><small>Move the key light</small><input type="range" id="ang" min="0" max="180" value="40"></div>
+<div class="ctl"><button class="btn" data-m="metal">Brushed metal</button><button class="btn" data-m="plastic">Translucent plastic</button><button class="btn" data-m="matte">Matte finish</button></div>
+<p class="read" id="rd"></p><small>A simple sketch of the idea. Real work is lit in Blender with physical materials.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>What we bring.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Stills<span>Campaign images</span></h3><div class="more"><p>Hero shots, flatlays and scene variations, retouched by hand.</p></div></div><div class="dir"><h3>Films<span>10-30 seconds</span></h3><div class="more"><p>Kling and Seedance shots, cut and graded in Premiere.</p></div></div><div class="dir"><h3>Accuracy<span>Label lock</span></h3><div class="more"><p>3D or packshot plates so text and shape never drift.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How a test project runs.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>Plate</h4><p>Product plate and lighting match.</p></div></div><div class="step"><b>Day 2</b><div><h4>Scenes</h4><p>World variations.</p></div></div><div class="step"><b>Day 3</b><div><h4>Film</h4><p>Motion shots and edit.</p></div></div><div class="step"><b>Day 4</b><div><h4>Hand-off</h4><p>Finals, prompts and files.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260211553" target="_blank" rel="noopener noreferrer"><b>UMBRA</b><span>Perfume identity, packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/260339155" target="_blank" rel="noopener noreferrer"><b>TEMPER</b><span>Wellness protein brand: pouch packaging and 3D renders</span></a><a href="https://drive.google.com/file/d/1a3yx3O9gpl8FGEsDZQHYT9pw-tNZBXsI" target="_blank" rel="noopener noreferrer"><b>AI video reel</b><span>Our hybrid AI production pipeline in motion</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Per project</div><div class="amt">$350</div><div class="per">test project</div><ul><li>8 stills + one 15-second film</li><li>Prompts and files</li><li>2 revision rounds</li></ul></div><div class="tier"><div class="k">After the test</div><div class="amt">$45</div><div class="per">per still, $120 per film</div><ul><li>Volume pricing</li><li>NDA signed</li><li>Fast turnaround</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and the test includes a 6-second loop cut for socials, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which product should the <em>test</em> start with?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we will fill your form too.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const ob=document.getElementById('ob'),rd=document.getElementById('rd');let m='metal';
+const M={metal:['#e8e8ea','#6b6e74','#1b1c1f','Metal shows its shape through the reflection line. Move the light and watch it slide.'],plastic:['#fdf2e6','#e7a45f','#6a3b12','Translucent plastic needs light from behind, so it glows at the edges.'],matte:['#d9d3c8','#8f877b','#2d2a26','Matte surfaces need a soft, wide light, or the texture goes flat.']};
+function up(){const a=+document.getElementById('ang').value,x=10+a/180*80,c=M[m];ob.className='obj'+(m=='plastic'?' cyl':'');ob.style.background='radial-gradient(circle at '+x+'% 30%,'+c[0]+' 0%,'+c[1]+' 35%,'+c[2]+' 80%)';rd.textContent=c[3];}
+document.getElementById('ang').oninput=up;document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;up();});up();
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for The Darl</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#8A5A44;--acc2:#EBDDD3;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.tl{display:flex;height:56px;border-radius:12px;overflow:hidden;margin-top:6px}
+.tl div{display:flex;align-items:center;justify-content:center;font:600 12px ui-monospace,monospace;color:#fff;transition:flex .5s var(--ease)}
+.ret{height:120px;display:flex;align-items:flex-end;gap:3px;margin-top:18px}
+.ret span{flex:1;background:var(--acc);border-radius:3px 3px 0 0;transition:height .5s var(--ease);opacity:.85}
+.opts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.read{margin-top:12px;font-size:15px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for The Darl</span></div>
+
+<section class="hero">
+<div class="k">A design proposal for The Darl</div>
+<h1>Emails that feel like <em>wellness</em>, and still sell.</h1>
+<p class="lead">The Darl builds full marketing ecosystems for beauty, wellness and holistic brands, and you are a certified Klaviyo partner. Your clients need emails, socials and ads that look calm and premium but still move people to click.</p>
+<div class="meta"><span class="chip">Klaviyo emails</span><span class="chip">Social and Reels</span><span class="chip">Paid ad creatives</span><span class="chip">Wellness and beauty</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>High-converting email templates, newsletters and promo graphics on each client brand.</span></div><div><b>02</b><span>Static and motion social assets: posts, carousels, stories, Reel covers.</span></div><div><b>03</b><span>Short-form edits in Premiere, After Effects and CapCut.</span></div><div><b>04</b><span>Ad variations for A/B tests, with a clear eye on CTR and conversion.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Wellness buyers skim, then trust.</h2>
+<p>A wellness email works when the first screen does three things: one clear promise, one beautiful product moment, one button. Everything below it is proof. We design every client email on a modular grid, so a new campaign is a swap of blocks, not a fresh build.</p>
+<div class="quote">One promise, one product moment, one button.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Same email, three first screens.</h2>
+<p>Pick a top section for a wellness launch email.</p>
+<div class="stage"><div class="opts2" id="hk"></div>
+<div class="tl" id="tl"></div>
+<div class="ret" id="ret"></div>
+<p class="read" id="rd"></p>
+<small>Illustrative retention curves, not real data. On your account we read the real ones every week.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>What we bring to your team.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Email system<span>Klaviyo</span></h3><div class="more"><p>Modular templates per client: hero, proof, product grid, story, footer.</p></div></div><div class="dir"><h3>Social and motion<span>Content</span></h3><div class="more"><p>Posts, carousels and Reels cut for each client voice.</p></div></div><div class="dir"><h3>Ad testing<span>Performance</span></h3><div class="more"><p>Hooks and layouts built in pairs, ready for A/B tests.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>A normal week with us.</h2>
+<div class="steps"><div class="step"><b>Mon</b><div><h4>Brief</h4><p>Pick up client tasks and calendars.</p></div></div><div class="step"><b>Tue-Wed</b><div><h4>Design</h4><p>Emails, posts and ads.</p></div></div><div class="step"><b>Thu</b><div><h4>Motion</h4><p>Edits and Reel covers.</p></div></div><div class="step"><b>Fri</b><div><h4>Review</h4><p>Fixes and A/B variants.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260339155" target="_blank" rel="noopener noreferrer"><b>TEMPER</b><span>Wellness protein brand: pouch packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Serif-led skincare identity and packaging system</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a><a href="https://canva.link/2jljwx5sollig56" target="_blank" rel="noopener noreferrer"><b>Design portfolio</b><span>100+ pages of social graphics and carousels</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Monthly</div><div class="amt">$850</div><div class="per">per month, full time</div><ul><li>Email, social and ads</li><li>Short-form edits</li><li>US hours overlap</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we build a reusable Klaviyo block library for one client, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which client needs a <em>better email</em> first?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const O=[{"n": "Logo and banner", "k": 5, "f": 6, "seg": [["LOGO", 4, "#999"], ["BODY", 8, "#8A5A44"], ["PAYOFF", 5, "#8A5A44"], ["CTA", 3, "#8A5A44"]], "r": "A big logo banner: pretty, but the reason to open is below the fold."}, {"n": "Product moment", "k": 11, "f": 12, "seg": [["PRODUCT", 3, "#8A5A44"], ["BODY", 8, "#8A5A44"], ["PAYOFF", 6, "#8A5A44"], ["CTA", 3, "#8A5A44"]], "r": "The product and one promise first: readers know why to scroll."}, {"n": "Offer first", "k": 9, "f": 10, "seg": [["OFFER", 3, "#8A5A44"], ["BODY", 8, "#8A5A44"], ["PAYOFF", 6, "#8A5A44"], ["CTA", 3, "#8A5A44"]], "r": "The offer up top: strong for sales days, tiring every week."}];const hk=document.getElementById('hk');let cur=0;
+O.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=o.n;b.onclick=()=>{cur=i;draw();};hk.appendChild(b);});
+function draw(){const o=O[cur];document.getElementById('tl').innerHTML=o.seg.map(s=>'<div style="flex:'+s[1]+';background:'+s[2]+'">'+s[0]+'</div>').join('');
+const r=document.getElementById('ret');r.innerHTML='';for(let t=0;t<30;t++){const v=Math.max(6,100*Math.exp(-t/o.k)+o.f);const s=document.createElement('span');s.style.height=v+'%';r.appendChild(s);}
+document.getElementById('rd').textContent=o.r;}
+draw();
+</script>
+</body>
+</html>

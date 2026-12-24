@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Hashem's Daughter</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#B8925A;--acc2:#F1E5D1;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.fmt{display:flex;flex-wrap:wrap;gap:8px}
+.fmt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer;transition:.3s}
+.fmt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.spec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.spec b{display:block;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+
+.cards{display:flex;gap:14px;flex-wrap:wrap}.card{flex:1;min-width:150px;height:200px;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:all .4s var(--ease)}
+.card b{font:600 22px/1.1 Georgia,serif}.card small{font-size:12px;opacity:.8}.read{margin-top:12px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Hashem's Daughter</span></div>
+
+<section class="hero">
+<div class="k">A packaging proposal for Hashem's Daughter</div>
+<h1>A keepsake box that looks like a <em>book</em> she will open for years.</h1>
+<p class="lead">Hashem's Daughter makes gifts and stationery rooted in faith, like the 'Thank You Hashem' set and the Kotel candles. Your first bridal piece is a keepsake box inspired by antique book covers: botanical drawings, fine borders, ribbons, elegant type and subtle Jewish motifs.</p>
+<div class="meta"><span class="chip">Botanical illustration</span><span class="chip">Antique book cover</span><span class="chip">Production-ready files</span><span class="chip">Subtle Jewish motifs</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>Original, detailed botanical illustrations.</span></div><div><b>02</b><span>Intricate borders, romantic ribbons and elegant type.</span></div><div><b>03</b><span>Subtle Jewish motifs, woven in with care.</span></div><div><b>04</b><span>Production-ready artwork for a box.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Subtle means hidden in the pattern.</h2>
+<p>The most beautiful antique covers hide meaning in the ornament. Here the motifs can live inside the botanicals: seven blossoms for the seven blessings, a pomegranate in the border, a thread of Hebrew letters in the ribbon. From a distance it is a romantic floral cover. Up close, it is hers.</p>
+<div class="quote">A floral cover from afar. Her story up close.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Three palettes for the box.</h2>
+<p>Tap a palette.</p>
+<div class="stage"><div class="opts2" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="pb"></div><div class="cards"><div class="card" id="c0"><b>Lid</b><small>Book cover</small></div><div class="card" id="c1"><b>Spine</b><small>Names and date</small></div><div class="card" id="c2"><b>Inside</b><small>Blessing</small></div></div><p class="read" id="rd"></p></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Directions we would explore.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Gilt prayer book<span>Cover</span></h3><div class="more"><p>A centred botanical frame with gold foil lines, like an old siddur.</p></div></div><div class="dir"><h3>Seven blossoms<span>Illustration</span></h3><div class="more"><p>A wreath of seven flowers, one for each blessing.</p></div></div><div class="dir"><h3>Ribbon of names<span>Detail</span></h3><div class="more"><p>A drawn ribbon where the couple’s names and date can be added.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>References</h4><p>Your mood board and box dieline.</p></div></div><div class="step"><b>Days 2-4</b><div><h4>Sketch</h4><p>Pencil sketches of the cover and border.</p></div></div><div class="step"><b>Days 5-8</b><div><h4>Illustrate</h4><p>Final detailed artwork.</p></div></div><div class="step"><b>Day 9</b><div><h4>Files</h4><p>Print-ready files with foil layer.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260060445" target="_blank" rel="noopener noreferrer"><b>WRENMOOR</b><span>Botanical perfumery identity and packaging</span></a><a href="https://www.behance.net/gallery/259517785" target="_blank" rel="noopener noreferrer"><b>WEXLEY & SONS</b><span>Vintage barbering identity</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Serif-led skincare identity and packaging system</span></a><a href="https://www.behance.net/gallery/260211553" target="_blank" rel="noopener noreferrer"><b>UMBRA</b><span>Perfume identity, packaging and 3D renders</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Box artwork</div><div class="amt">$420</div><div class="per">one fixed price</div><ul><li>Original botanical illustration</li><li>Border, ribbon and type</li><li>Foil and print layers</li><li>Box mockup</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add a matching gift card design, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which <em>flower</em> should be at the heart of the cover?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start with sketches.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const O=[{"n": "Ivory and gold", "c": [["#F6EFE3", "#5A4630"], ["#B8925A", "#fff"], ["#5A4630", "#F6EFE3"]], "r": "Ivory and gold: like an antique prayer book with gilt edges."}, {"n": "Dusty rose", "c": [["#EFD9D6", "#5B3A3A"], ["#A9706B", "#fff"], ["#F7EEEA", "#5B3A3A"]], "r": "Dusty rose: soft and romantic, with deep rose type."}, {"n": "Sage cloth", "c": [["#DDE3D6", "#33402F"], ["#7E8F6E", "#fff"], ["#F4F1E8", "#33402F"]], "r": "Sage cloth: like a linen-bound book, calm and timeless."}];const pb=document.getElementById('pb');O.forEach((o,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=o.n;b.onclick=()=>s(i);pb.appendChild(b)});
+function s(i){const o=O[i];o.c.forEach((c,k)=>{const e=document.getElementById('c'+k);if(e){e.style.background=c[0];e.style.color=c[1];}});document.getElementById('rd').textContent=o.r;}s(0);
+</script>
+</body>
+</html>

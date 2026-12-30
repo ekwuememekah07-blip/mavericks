@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for your brand</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#7C3AED;--acc2:#EDE4FD;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.pl{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+.phone{aspect-ratio:9/16;border-radius:26px;background:#111;border:6px solid #222;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:16px}
+.phone .ov{font:900 22px/1.05 Impact,"Arial Black",sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s var(--ease)}
+.phone .ov.pop{transform:scale(1.12)}
+.phone .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--acc) 55%,#000),#000 75%);opacity:.9;transition:background .4s}
+.phone .ov{position:relative}
+.tl{position:relative;height:56px;border-radius:10px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.tl .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);left:0}
+.tl .bt{position:absolute;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--acc2);opacity:.45;transition:.3s}
+.tl .bt.on{opacity:1;transform:scaleY(1.2)}
+.bl{margin-top:14px;font-size:15px;min-height:48px}
+.bl b{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc);margin-right:8px}
+.play{margin-top:14px;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:11px 20px;font:600 14px inherit;cursor:pointer}
+@media(max-width:600px){.pl{grid-template-columns:1fr}.phone{max-width:200px;margin:0 auto}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for your brand</span></div>
+
+<section class="hero">
+<div class="k">A content proposal: 30 statics and 50 videos a month</div>
+<h1>80 posts a month only works with a <em>system</em>.</h1>
+<p class="lead">You need 30 static designs and 50 videos every month. At that volume, the risk is not quality on one post. It is the feed slowly falling apart. Here is how we keep it fast and on-brand.</p>
+<div class="meta"><span class="chip">30 statics / month</span><span class="chip">50 videos / month</span><span class="chip">Templates</span><span class="chip">Batch production</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>30 static social designs every month.</span></div><div><b>02</b><span>50 short videos every month.</span></div><div><b>03</b><span>A steady, reliable flow of ready-to-post content.</span></div><div><b>04</b><span>A look that stays consistent month after month.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Volume needs templates, not more hours.</h2>
+<p>We would build a small library first: 6 static layouts and 5 video templates with set hooks, captions and transitions. Then each month is batch work on top of that library. You get speed and consistency, and every post still feels made for you.</p>
+<div class="quote">Build the library once. Fill it every month.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>A video template, beat by beat.</h2>
+<p>Press play to see how one template is timed.</p>
+<div class="stage"><div class="pl"><div class="phone"><div class="bg" id="pbg"></div><div class="ov" id="ov">Press play</div></div>
+<div><div class="tl" id="tl"><div class="ph" id="ph"></div></div><div class="bl" id="bl"><b>0.0s</b>15 seconds, 6 beats.</div><button class="play" id="play">▶ Play a sample template</button></div></div>
+<small>Illustrative template for one of the 50 monthly videos.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>How each month would run.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Week 1<span>Plan</span></h3><div class="more"><p>A content calendar with themes, hooks and offers for the month.</p></div></div><div class="dir"><h3>Weeks 2-3<span>Produce</span></h3><div class="more"><p>Batch design and edit: statics first, then videos in groups of 10.</p></div></div><div class="dir"><h3>Week 4<span>Review</span></h3><div class="more"><p>One review round, fixes, and the next month planned.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would start.</h2>
+<div class="steps"><div class="step"><b>Days 1-2</b><div><h4>Brand intake</h4><p>Your fonts, colours, footage and past best posts.</p></div></div><div class="step"><b>Days 3-5</b><div><h4>Template library</h4><p>6 static and 5 video templates for approval.</p></div></div><div class="step"><b>Day 6</b><div><h4>Sample week</h4><p>10 posts made from the library.</p></div></div><div class="step"><b>Monthly</b><div><h4>Full volume</h4><p>30 statics and 50 videos on a set schedule.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a><a href="https://drive.google.com/drive/folders/1Ai9JkQWEWanr-aLVxhB1hwZZVsrPmrzp?usp=sharing" target="_blank" rel="noopener noreferrer"><b>Video portfolio</b><span>Reels, TikToks and Shorts across brands</span></a><a href="https://canva.link/2jljwx5sollig56" target="_blank" rel="noopener noreferrer"><b>Design portfolio</b><span>100+ pages of social graphics and carousels</span></a><a href="https://drive.google.com/file/d/1a3yx3O9gpl8FGEsDZQHYT9pw-tNZBXsI" target="_blank" rel="noopener noreferrer"><b>AI video reel</b><span>Our hybrid AI production pipeline in motion</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>A paid first month inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Pilot month</div><div class="amt">$100</div><div class="per">first month</div><ul><li>Template library</li><li>30 statics</li><li>50 short videos</li><li>One review round</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and the pilot month includes a 10-post holiday or launch pack, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which <em>platform</em> matters most: TikTok, Reels or Shorts?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const DUR=15;const B=[[0, "Hook", "STOP SCROLLING", "Bold text on frame one, no slow intro."], [1.2, "Problem", "STILL DOING THIS?", "Name the pain in four words."], [3, "Product", "HERE IS THE FIX", "The product or service in action."], [6, "Proof", "RESULTS IN 7 DAYS", "A number, a review or a before and after."], [9, "Offer", "THIS WEEK ONLY", "One clear reason to act now."], [12, "CTA", "LINK IN BIO", "Held long enough to read."]];
+const tl=document.getElementById('tl'),ph=document.getElementById('ph'),ov=document.getElementById('ov'),bl=document.getElementById('bl');
+B.forEach((b,i)=>tl.insertAdjacentHTML('beforeend',`<div class="bt" style="left:${b[0]/DUR*100}%" data-i="${i}"></div>`));
+let raf,st;
+function show(i,t){const b=B[i];ov.textContent=b[2];ov.classList.add('pop');setTimeout(()=>ov.classList.remove('pop'),220);bl.innerHTML=`<b>${b[0].toFixed(1)}s · ${b[1]}</b>${b[3]}`;
+document.querySelectorAll('.bt').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));document.getElementById('pbg').style.background=`radial-gradient(circle at ${30+i*8}% ${25+i*6}%,color-mix(in srgb,var(--acc) ${40+i*6}%,#000),#000 75%)`;}
+let last=-1;
+function tick(now){const t=(now-st)/1000;ph.style.left=Math.min(t/DUR,1)*100+'%';let i=-1;B.forEach((b,k)=>{if(t>=b[0])i=k});if(i!==last){last=i;show(i,t)}if(t<DUR)raf=requestAnimationFrame(tick)}
+document.getElementById('play').addEventListener('click',()=>{cancelAnimationFrame(raf);last=-1;st=performance.now();raf=requestAnimationFrame(tick)});
+
+</script>
+</body>
+</html>

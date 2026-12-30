@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for your skincare brand</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#B4637A;--acc2:#F7E3E9;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.uitabs{display:flex;gap:8px;flex-wrap:wrap}
+.uitabs button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer}
+.uitabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.uiw{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;margin-top:18px}
+.ph{aspect-ratio:9/18;border-radius:28px;border:7px solid #1d1a17;background:#fbf8f4;overflow:hidden;position:relative;padding:14px 12px}
+.ph .bar{height:8px;border-radius:4px;background:#e6ddd2;margin:6px 0}
+.ph .hero{height:38%;border-radius:12px;background:linear-gradient(160deg,var(--acc2),var(--acc));transition:.5s var(--ease)}
+.ph .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ph .row i{aspect-ratio:1;border-radius:10px;background:#efe7dd}
+.ph .cta{position:absolute;left:12px;right:12px;bottom:14px;height:34px;border-radius:99px;background:var(--acc);color:#fff;display:grid;place-items:center;font:600 12px inherit;transition:.4s}
+.uinote h4{font-size:19px;margin-bottom:6px}.uinote p{color:var(--muted);font-size:16px}
+@media(max-width:600px){.uiw{grid-template-columns:1fr}.ph{max-width:220px;margin:0 auto}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for your skincare brand</span></div>
+
+<section class="hero">
+<div class="k">A UI/UX proposal for your skincare brand</div>
+<h1>Skincare online is hard to choose. Good UX makes it <em>easy</em>.</h1>
+<p class="lead">You need a clear, user-friendly digital experience that presents your products well, with high-fidelity screens for the key flows. Here is how we would design it.</p>
+<div class="meta"><span class="chip">UX flows</span><span class="chip">High-fidelity UI</span><span class="chip">Mobile first</span><span class="chip">Figma</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>A user-centred UI/UX design for your skincare business.</span></div><div><b>02</b><span>Products presented clearly and attractively.</span></div><div><b>03</b><span>High-fidelity screens for the key user flows.</span></div><div><b>04</b><span>An experience that feels simple to use.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>People do not buy products. They buy a routine.</h2>
+<p>Skincare shoppers are unsure: is this right for my skin? If the site starts with a routine or a short quiz, the choice feels safe, and basket size goes up. Then each product page explains ingredients in plain words.</p>
+<div class="quote">Help them choose, and they will buy.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Four key screens.</h2>
+<p>Tap each screen to see what it does.</p>
+<div class="stage"><div class="uitabs" id="uit"><button data-i="0">Home</button><button data-i="1">Quiz</button><button data-i="2">Product</button><button data-i="3">Checkout</button></div><div class="uiw"><div class="ph"><div class="hero" id="uh"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:45%"></div><div class="row"><i></i><i></i></div><div class="cta" id="uc">Shop</div></div><div class="uinote"><h4 id="un"></h4><p id="up"></p></div></div><small>Illustrative wireframe, made for this proposal.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Directions we would explore.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Routine-led<span>UX</span></h3><div class="more"><p>The site is built around AM and PM routines.</p></div></div><div class="dir"><h3>Quiz-led<span>UX</span></h3><div class="more"><p>A 4-question skin quiz leads to a matched set.</p></div></div><div class="dir"><h3>Editorial<span>UI</span></h3><div class="more"><p>Soft photography, big type and calm space, like a beauty magazine.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Days 1-2</b><div><h4>Discover</h4><p>Your products, customers and current site or app.</p></div></div><div class="step"><b>Days 3-5</b><div><h4>Flows</h4><p>User flows and wireframes for approval.</p></div></div><div class="step"><b>Days 6-10</b><div><h4>UI</h4><p>High-fidelity screens for mobile and desktop.</p></div></div><div class="step"><b>Days 11-12</b><div><h4>Handover</h4><p>Figma file, components and a short guide.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Beauty work you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Serif-led skincare identity and packaging system</span></a><a href="https://www.behance.net/gallery/259078829" target="_blank" rel="noopener noreferrer"><b>FORMÆ</b><span>Sculptural skincare identity and packaging</span></a><a href="https://www.behance.net/gallery/259072731" target="_blank" rel="noopener noreferrer"><b>MELORA</b><span>Sun care for darker skin: identity and launch</span></a><a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener noreferrer"><b>SPIRA</b><span>Four-product haircare family: mark, cap colour code, labels</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Key flows</div><div class="amt">$240</div><div class="per">fixed</div><ul><li>User flows and wireframes</li><li>Up to 8 high-fidelity screens</li><li>Mobile and desktop</li><li>Figma file and components</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add a clickable Figma prototype, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Is this a <em>website</em>, an <em>app</em> or both?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const U=[["Home", "Home: the routine first", "Shoppers see a simple AM and PM routine, not a wall of products.", "Build my routine", "42%"], ["Quiz", "Skin quiz: four questions", "Skin type, concern, sensitivity and budget. Then a matched routine.", "See my match", "30%"], ["Product", "Product page: ingredients made simple", "Key actives as icons, texture video, and how to use it in one line.", "Add to bag", "46%"], ["Checkout", "Checkout: two steps", "Address and pay. Guest checkout on. Samples offered once.", "Pay now", "22%"]];
+function su(i){const s=U[i];document.getElementById('un').textContent=s[1];document.getElementById('up').textContent=s[2];document.getElementById('uc').textContent=s[3];document.getElementById('uh').style.height=s[4];document.querySelectorAll('#uit button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+document.querySelectorAll('#uit button').forEach(b=>b.addEventListener('click',()=>su(+b.dataset.i)));su(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for your vine leaves brand</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#5B7A3A;--acc2:#E7EDD8;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.plt{display:flex;flex-wrap:wrap;gap:8px}
+.plt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer}
+.plt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tile{aspect-ratio:4/5;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transition:background .5s var(--ease),color .5s}
+.tile b{font-family:Georgia,serif;font-size:22px;font-weight:400;line-height:1.1}
+.tile span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.why{margin-top:14px;min-height:44px;color:var(--muted)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for your vine leaves brand</span></div>
+
+<section class="hero">
+<div class="k">A packaging proposal for preserved vine leaves</div>
+<h1>Packaging that makes vine leaves look <em>picked this morning</em>.</h1>
+<p class="lead">You need retail packaging for preserved vine leaves that shows the product clearly and is ready for print. Here is how we would make it stand out on a crowded shelf.</p>
+<div class="meta"><span class="chip">Retail packaging</span><span class="chip">Label or box</span><span class="chip">Print-ready files</span><span class="chip">Shelf-tested</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>A packaging design for preserved vine leaves.</span></div><div><b>02</b><span>The product must be easy to see and understand at a glance.</span></div><div><b>03</b><span>It has to work in real retail, next to other jarred goods.</span></div><div><b>04</b><span>Final artwork ready for the printer.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>On the shelf, everything is green and in brine.</h2>
+<p>Most vine leaf jars look the same: green leaves, a white label, small text. The shopper decides in about two seconds. So the pack needs one clear idea: a strong leaf shape, one bold colour, and the product name big enough to read from two metres.</p>
+<div class="quote">Two seconds, two metres. That is the real brief.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Three palettes on your pack.</h2>
+<p>Tap a palette.</p>
+<div class="stage"><div class="plt" id="plt"><button data-i="0">Grove</button><button data-i="1">Taverna</button><button data-i="2">Market</button></div><div class="tiles"><div class="tile" id="t0"><b>Vine Leaves</b><span>Jar label</span></div><div class="tile" id="t1"><b>Hand-rolled</b><span>Back panel</span></div><div class="tile" id="t2"><b>In brine · 500 g</b><span>Shelf strip</span></div></div><p class="why" id="why"></p><small>Illustrative palettes, made for this proposal.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Directions we would explore.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>The single leaf<span>Bold</span></h3><div class="more"><p>One large leaf drawn as a clean shape, wrapping round the jar like a hug.</p></div></div><div class="dir"><h3>Grandmother’s kitchen<span>Heritage</span></h3><div class="more"><p>Hand-drawn leaves and a classic serif. Feels traditional and trusted.</p></div></div><div class="dir"><h3>The window<span>Product first</span></h3><div class="more"><p>A shaped window in the label so the rolled leaves become the hero.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>Brief</h4><p>Your jar or box size, weight, languages and where you sell.</p></div></div><div class="step"><b>Days 2-4</b><div><h4>Explore</h4><p>3 routes on a real jar mockup.</p></div></div><div class="step"><b>Days 5-6</b><div><h4>Refine</h4><p>Your chosen route with all text and barcode.</p></div></div><div class="step"><b>Day 7</b><div><h4>Deliver</h4><p>Print-ready artwork with bleed and dieline.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Packaging you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260406333" target="_blank" rel="noopener noreferrer"><b>MERIDIAN</b><span>Specialty coffee branding, packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/260339155" target="_blank" rel="noopener noreferrer"><b>TEMPER</b><span>Wellness pouch packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/259190673" target="_blank" rel="noopener noreferrer"><b>TUTTI</b><span>Colour-coded body care: identity, packaging, 3D</span></a><a href="https://www.behance.net/gallery/259145641" target="_blank" rel="noopener noreferrer"><b>SPIRA</b><span>Four-product haircare family: mark, cap colour code, labels</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Pack design</div><div class="amt">$90</div><div class="per">fixed</div><ul><li>3 design routes</li><li>1 final pack, all panels</li><li>3D mockup</li><li>Print-ready files</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add a matching shelf talker, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Is your pack a <em>jar</em>, a <em>tin</em> or a <em>pouch</em>?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const S=[{"n": "Grove", "c": [["#2F4A2C", "#F4EEDC"], ["#F4EEDC", "#2F4A2C"], ["#C9A24B", "#1E2A1C"]], "r": "Grove: deep olive green and parchment. Reads as natural and premium on a deli shelf."}, {"n": "Taverna", "c": [["#F2E8D5", "#1F3A5F"], ["#1F3A5F", "#F2E8D5"], ["#B5532C", "#fff"]], "r": "Taverna: Aegean blue and terracotta. Warm, home-cooked and Mediterranean."}, {"n": "Market", "c": [["#E9D54A", "#22301F"], ["#22301F", "#E9D54A"], ["#7A9A3B", "#fff"]], "r": "Market: bright yellow and green. Loud enough to win in a busy supermarket aisle."}];
+function setP(i){const s=S[i];s.c.forEach((c,k)=>{const t=document.getElementById('t'+k);t.style.background=c[0];t.style.color=c[1]});document.getElementById('why').textContent=s.r;document.querySelectorAll('#plt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+document.querySelectorAll('#plt button').forEach(b=>b.addEventListener('click',()=>setP(+b.dataset.i)));setP(0);
+</script>
+</body>
+</html>

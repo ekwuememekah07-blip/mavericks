@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for RuralView</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#2F5A3C;--acc2:#E9F0EA;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.plt{display:flex;flex-wrap:wrap;gap:8px}
+.plt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer}
+.plt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tile{aspect-ratio:4/5;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transition:background .5s var(--ease),color .5s}
+.tile b{font-family:Georgia,serif;font-size:22px;font-weight:400;line-height:1.1}
+.tile span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.why{margin-top:14px;min-height:44px;color:var(--muted)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for RuralView</span></div>
+
+<section class="hero">
+<div class="k">A brand evolution proposal for RuralView</div>
+<h1>Same trusted name. A <em>sharper</em> signal.</h1>
+<p class="lead">RuralView already owns a clear promise: cameras that work off-grid, on 4G, where Wi-Fi never reaches. Farmers use them for calving, foaling, stables and rural crime. Now you are launching new hardware, an app and AI monitoring, and the brand needs to look as advanced as the product.</p>
+<div class="meta"><span class="chip">Refined logo</span><span class="chip">Brand symbol</span><span class="chip">App icon</span><span class="chip">Type + colour</span><span class="chip">Guidelines</span><span class="chip">Hardware + packaging mockups</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is really asking for.</h2>
+<div class="heard"><div><b>01</b><span>Evolve the brand, do not replace it. Keep customer recognition.</span></div><div><b>02</b><span>A standalone symbol strong enough for an app icon and a camera body.</span></div><div><b>03</b><span>A full system: type, colour, guidelines.</span></div><div><b>04</b><span>Hardware and packaging mockups that feel premium next to Arlo, eufy and Reolink.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>The symbol has to work at 16 pixels and on a muddy gate post.</h2>
+<p>Most security brands look the same: blue, a shield, a lens. RuralView has something they do not: the countryside. The new mark should carry that in one simple shape (a field line, a horizon, a lens) so it reads as rural and high-tech at the same time. It must be bold enough to emboss on hardware, clear as an app icon, and calm in the app where people check on a foaling mare at 3am.</p>
+<div class="quote">Rural roots. Tech-grade trust.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Three palettes to start from.</h2>
+<p>Tap a palette to see it on the app, alerts and box.</p>
+<div class="stage"><div class="plt" id="plt"><button data-i="0">Field green</button><button data-i="1">Night vision</button><button data-i="2">Slate & stone</button></div><div class="tiles"><div class="tile" id="t0"><b>Primary</b><span>App + hardware</span></div><div class="tile" id="t1"><b>Accent</b><span>Alerts + CTA</span></div><div class="tile" id="t2"><b>Support</b><span>Packaging</span></div></div><p class="why" id="why"></p><small>Illustrative palettes, made for this proposal.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Three directions we would explore.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Horizon lens<span>Symbol</span></h3><div class="more"><p>A lens circle cut by a low horizon line. Reads as a camera and a field at once. Works as the app icon.</p></div></div><div class="dir"><h3>The keeper<span>Evolution</span></h3><div class="more"><p>Your current wordmark, rebuilt with tighter spacing and a custom R, so loyal customers still know you.</p></div></div><div class="dir"><h3>Signal grid<span>System</span></h3><div class="more"><p>A simple 4G signal pattern that drives icons, alerts in the app and the packaging layout.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Week 1</b><div><h4>Audit</h4><p>Current assets, competitors, app and hardware plans.</p></div></div><div class="step"><b>Week 2</b><div><h4>Directions</h4><p>3 routes shown on the app icon, a camera and a box.</p></div></div><div class="step"><b>Week 3</b><div><h4>Refine</h4><p>One route, two rounds of changes.</p></div></div><div class="step"><b>Week 4</b><div><h4>Deliver</h4><p>Logo suite, symbol, app icon, guidelines, hardware and packaging mockups.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Identity and packaging work you can look at.</h2>
+<div class="proof"><a href="https://www.behance.net/gallery/260406333" target="_blank" rel="noopener noreferrer"><b>MERIDIAN</b><span>Specialty coffee branding, packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/260339155" target="_blank" rel="noopener noreferrer"><b>TEMPER</b><span>Wellness pouch packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/260211553" target="_blank" rel="noopener noreferrer"><b>UMBRA</b><span>Perfume identity, packaging and 3D renders</span></a><a href="https://www.behance.net/gallery/259517785" target="_blank" rel="noopener noreferrer"><b>WEXLEY & SONS</b><span>Vintage barbering identity and lettering</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Full brand evolution</div><div class="amt">$2,000</div><div class="per">fixed, about 4 weeks</div><ul><li>Refined logo and standalone symbol</li><li>Mobile app icon set</li><li>Typography and colour palette</li><li>Brand guidelines PDF</li><li>Hardware and packaging mockups</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add an app store screenshot template set, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which part of the <em>current logo</em> do customers recognise most?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const S=[{"n": "Field green", "c": [["#F2F1EA", "#1E2A22"], ["#2F5A3C", "#F2F1EA"], ["#E3B23C", "#1E2A22"]], "r": "Field green: hedgerow green, chalk white and a signal amber for alerts. Rooted in the farm, reads like tech."}, {"n": "Night vision", "c": [["#0F1513", "#C9E4D6"], ["#3FB68B", "#0F1513"], ["#EDEBE4", "#0F1513"]], "r": "Night vision: near-black with an infrared green. Perfect for the app, the AI alerts and the dark hardware."}, {"n": "Slate & stone", "c": [["#E7E4DD", "#2B2F33"], ["#2B2F33", "#E7E4DD"], ["#C2562E", "#F5F1EA"]], "r": "Slate & stone: Welsh slate grey with a rust accent. Premium on a retail shelf, calm on a barn wall."}];
+function setP(i){const s=S[i];s.c.forEach((c,k)=>{const t=document.getElementById('t'+k);t.style.background=c[0];t.style.color=c[1]});document.getElementById('why').textContent=s.r;document.querySelectorAll('#plt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+document.querySelectorAll('#plt button').forEach(b=>b.addEventListener('click',()=>setP(+b.dataset.i)));setP(0);
+</script>
+</body>
+</html>

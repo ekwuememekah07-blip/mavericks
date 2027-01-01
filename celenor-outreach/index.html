@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for Celénor</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#9A6B4F;--acc2:#F4EBE3;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.pl{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+.phone{aspect-ratio:9/16;border-radius:26px;background:#111;border:6px solid #222;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;padding:16px}
+.phone .ov{font:900 22px/1.05 Impact,"Arial Black",sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.02em;transition:transform .25s var(--ease)}
+.phone .ov.pop{transform:scale(1.12)}
+.phone .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--acc) 55%,#000),#000 75%);opacity:.9;transition:background .4s}
+.phone .ov{position:relative}
+.tl{position:relative;height:56px;border-radius:10px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.tl .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--acc);left:0}
+.tl .bt{position:absolute;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--acc2);opacity:.45;transition:.3s}
+.tl .bt.on{opacity:1;transform:scaleY(1.2)}
+.bl{margin-top:14px;font-size:15px;min-height:48px}
+.bl b{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc);margin-right:8px}
+.play{margin-top:14px;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:11px 20px;font:600 14px inherit;cursor:pointer}
+@media(max-width:600px){.pl{grid-template-columns:1fr}.phone{max-width:200px;margin:0 auto}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for Celénor</span></div>
+
+<section class="hero">
+<div class="k">A launch content idea for Celénor</div>
+<h1>A brand about real skin needs video that <em>feels real</em>.</h1>
+<p class="lead">Celénor launched with Velumière and a clear belief: restore, not correct. Your campaign already uses real people, not models. Here is how we would turn that into short videos people stop for and share.</p>
+<div class="meta"><span class="chip">Instagram Reels</span><span class="chip">3D product film</span><span class="chip">Science made simple</span><span class="chip">Real-skin stories</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What we noticed.</h2>
+<div class="heard"><div><b>01</b><span>A strong line: "Come home to your skin."</span></div><div><b>02</b><span>A belief that skin should not be treated as a flaw.</span></div><div><b>03</b><span>Real people with real texture in the launch campaign.</span></div><div><b>04</b><span>Smart science, encapsulated retinol, that is hard to explain in a still post.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>Your science is a story. It just needs to move.</h2>
+<p>Slow-release retinol is a real reason to buy, but it is hard to show in a photo. A 5-second animation of the shell releasing slowly at night explains it in one look. Put it next to your real-skin faces, and the brand feels both honest and clever.</p>
+<div class="quote">Honest skin. Clever science. Both in one reel.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>A 17-second launch reel.</h2>
+<p>Press play to see the beats.</p>
+<div class="stage"><div class="pl"><div class="phone"><div class="bg" id="pbg"></div><div class="ov" id="ov">Press play</div></div>
+<div><div class="tl" id="tl"><div class="ph" id="ph"></div></div><div class="bl" id="bl"><b>0.0s</b>17 seconds, 6 beats.</div><button class="play" id="play">▶ Play the launch reel</button></div></div>
+<small>Illustrative 17-second beat map, made for this page.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Content we would make.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Real-skin stories<span>Video</span></h3><div class="more"><p>Short Reels from your campaign faces, one story each.</p></div></div><div class="dir"><h3>How it works<span>Motion</span></h3><div class="more"><p>Simple animations of Cénome and Cénapse, in plain words.</p></div></div><div class="dir"><h3>3D Velumière<span>Render</span></h3><div class="more"><p>The serum in warm light, for ads and the website.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would start.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>Brief</h4><p>A short call about your goals and your launch footage.</p></div></div><div class="step"><b>Days 2-4</b><div><h4>First reel</h4><p>One Reel, ready to post.</p></div></div><div class="step"><b>Days 5-7</b><div><h4>Set</h4><p>More Reels and a 3D product loop.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Work you can look at.</h2>
+<div class="proof"><a href="https://drive.google.com/file/d/1a3yx3O9gpl8FGEsDZQHYT9pw-tNZBXsI" target="_blank" rel="noopener noreferrer"><b>AI video reel</b><span>Our hybrid AI production pipeline in motion</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Serif-led skincare identity and packaging system</span></a><a href="https://www.behance.net/gallery/259078829" target="_blank" rel="noopener noreferrer"><b>FORMÆ</b><span>Sculptural skincare identity and packaging</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>An easy way to start.</h2>
+<div class="price"><div class="tier main"><div class="k">Pilot</div><div class="amt">$150</div><div class="per">fixed</div><ul><li>3 Instagram Reels</li><li>1 3D Velumière loop</li><li>Captions and covers</li><li>Made for Reels and ads</li></ul></div><div class="tier"><div class="k">Monthly</div><div class="amt">Quoted</div><div class="per">after the pilot</div><ul><li>Regular Reels</li><li>Ad variations</li><li>New launch content</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Reply within 48 hours and the first Reel is free, so you can judge us on real work.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which story should we <em>tell first</em>?</h2>
+<p class="lead" style="margin-top:18px">Just reply to our email and we can start this week.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+
+const DUR=17;const B=[[0, "Hook", "COME HOME TO YOUR SKIN", "Your line, over a real face with real texture."], [2, "Idea", "RESTORE, NOT CORRECT", "The philosophy, in calm serif type."], [5, "Product", "VELUMI\u00c8RE", "The serum in 3D, the dropper catching warm light."], [8, "Science", "ENCAPSULATED RETINOL", "A simple animation of the slow-release shell."], [11, "People", "REAL SKIN", "Quick cuts of your campaign faces. No filters."], [14, "CTA", "SHOP VELUMI\u00c8RE", "Held long enough to read."]];
+const tl=document.getElementById('tl'),ph=document.getElementById('ph'),ov=document.getElementById('ov'),bl=document.getElementById('bl');
+B.forEach((b,i)=>tl.insertAdjacentHTML('beforeend',`<div class="bt" style="left:${b[0]/DUR*100}%" data-i="${i}"></div>`));
+let raf,st;
+function show(i,t){const b=B[i];ov.textContent=b[2];ov.classList.add('pop');setTimeout(()=>ov.classList.remove('pop'),220);bl.innerHTML=`<b>${b[0].toFixed(1)}s · ${b[1]}</b>${b[3]}`;
+document.querySelectorAll('.bt').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));document.getElementById('pbg').style.background=`radial-gradient(circle at ${30+i*8}% ${25+i*6}%,color-mix(in srgb,var(--acc) ${40+i*6}%,#000),#000 75%)`;}
+let last=-1;
+function tick(now){const t=(now-st)/1000;ph.style.left=Math.min(t/DUR,1)*100+'%';let i=-1;B.forEach((b,k)=>{if(t>=b[0])i=k});if(i!==last){last=i;show(i,t)}if(t<DUR)raf=requestAnimationFrame(tick)}
+document.getElementById('play').addEventListener('click',()=>{cancelAnimationFrame(raf);last=-1;st=performance.now();raf=requestAnimationFrame(tick)});
+
+</script>
+</body>
+</html>

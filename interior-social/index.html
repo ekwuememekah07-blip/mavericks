@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mavericks Studio · Strategy for your interior design studio</title>
+<meta name="robots" content="noindex">
+<!-- design-decisions
+Role: a studio pitch page sent alongside a job application, read by a busy founder or creative lead in two minutes.
+Stance: most applicants send a portfolio link and hope; this page shows we already understand the brief.
+Sting: the closing question, framed as the first decision of the project.
+-->
+<style>
+/* design-decisions: Georgia display serif for editorial authority, system sans for UI; one accent per client with a single job: "our thinking". */
+:root{--ink:#16130F;--paper:#F5F0E8;--muted:#6B6258;--line:rgba(22,19,15,.14);--acc:#B08A5B;--acc2:#F6F0E8;--card:#FFFFFF;--r:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--ink:#F2ECE3;--paper:#141210;--muted:#A79D91;--line:rgba(242,236,227,.14);--card:#1E1B18}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.k{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(40px,7vw,76px);margin:22px 0 22px}
+h2{font-size:clamp(30px,4.6vw,46px);margin:16px 0 18px}
+h1 em,h2 em{color:var(--acc);font-style:italic}
+p.lead{font-size:20px;color:var(--muted);max-width:640px}
+p{max-width:680px}
+p+p{margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:600 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase}
+.top span:last-child{color:var(--muted)}
+.hero{padding:56px 0 96px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.heard{display:grid;gap:14px;margin-top:30px}
+.heard div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:start;opacity:0;transform:translateY(14px);transition:.7s var(--ease)}
+.heard div b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc)}
+.in .heard div{opacity:1;transform:none}
+.in .heard div:nth-child(2){transition-delay:.12s}.in .heard div:nth-child(3){transition-delay:.24s}.in .heard div:nth-child(4){transition-delay:.36s}
+.quote{font-family:Georgia,serif;font-size:clamp(24px,3.4vw,34px);line-height:1.3;border-left:3px solid var(--acc);padding-left:24px;margin:28px 0;max-width:720px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.stage small{color:var(--muted);font-size:13px}
+.dirs{display:grid;gap:14px;margin-top:28px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;cursor:pointer;transition:.35s var(--ease)}
+.dir h3{font:600 19px/1.3 inherit;display:flex;justify-content:space-between;gap:12px}
+.dir h3 span{font:600 12px ui-monospace,Menlo,monospace;color:var(--acc)}
+.dir .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);color:var(--muted)}
+.dir.open{border-color:var(--acc)}
+.dir.open .more{max-height:260px}
+.dir .more p{padding-top:12px}
+.steps{margin-top:30px;position:relative}
+.step{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-top:1px dashed var(--line);opacity:.28;transition:opacity .6s var(--ease)}
+.step.lit{opacity:1}
+.step b{font:600 13px ui-monospace,Menlo,monospace;color:var(--acc);letter-spacing:.06em}
+.step h4{font-size:18px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:16px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.proof a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:inherit;text-decoration:none;transition:.3s var(--ease)}
+.proof a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.proof a b{display:block;font-family:Georgia,serif;font-size:24px;font-weight:400;margin-bottom:6px}
+.proof a span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.tier.main{border:2px solid var(--acc)}
+.tier .amt{font-family:Georgia,serif;font-size:42px;line-height:1;margin:10px 0 6px}
+.tier .per{color:var(--muted);font-size:14px}
+.tier ul{list-style:none;margin-top:16px}
+.tier li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.promise div{border:1px dashed var(--acc);border-radius:var(--r);padding:18px 20px;font-size:15px}
+.promise b{color:var(--acc)}
+.close{text-align:left;padding:110px 0 120px}
+.close h2{font-size:clamp(34px,5.6vw,58px);max-width:780px}
+.sig{margin-top:44px;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;margin-top:26px;background:var(--acc);color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (max-width:640px){section{padding:64px 0}.step{grid-template-columns:1fr;gap:6px}}
+
+.plt{display:flex;flex-wrap:wrap;gap:8px}
+.plt button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 16px;border-radius:99px;font:600 14px inherit;cursor:pointer}
+.plt button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tile{aspect-ratio:4/5;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transition:background .5s var(--ease),color .5s}
+.tile b{font-family:Georgia,serif;font-size:22px;font-weight:400;line-height:1.1}
+.tile span{font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.why{margin-top:14px;min-height:44px;color:var(--muted)}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Mavericks Studio</span><span>Prepared for your interior design studio</span></div>
+
+<section class="hero">
+<div class="k">A social media design proposal for your interior design company</div>
+<h1>Let the rooms <em>sell the studio</em>.</h1>
+<p class="lead">You need social posts that are visually engaging and fit your brand. For interior design, the work is the content. Our job is to frame it well: before and after, detail shots, a clear style, and a reason to message you.</p>
+<div class="meta"><span class="chip">Post templates</span><span class="chip">Carousels</span><span class="chip">Before / after</span><span class="chip">Reels covers</span><span class="chip">Editable files</span></div>
+</section>
+
+<section class="obs">
+<div class="k">01 · What we heard</div>
+<h2>What your brief is asking for.</h2>
+<div class="heard"><div><b>01</b><span>Social media post designs for your company.</span></div><div><b>02</b><span>Visually engaging content.</span></div><div><b>03</b><span>Tailored to your existing presence.</span></div><div><b>04</b><span>A look that grows followers and enquiries.</span></div></div>
+</section>
+
+<section>
+<div class="k">02 · The real problem</div>
+<h2>People follow a style, then they book it.</h2>
+<p>A feed of random room photos gets likes. A feed with one clear look (same fonts, same frames, one colour accent) gets enquiries, because people can picture their own home in your style. We build a template kit so every post looks like you.</p>
+<div class="quote">Same frame. Every room.</div>
+</section>
+
+<section>
+<div class="k">03 · See it</div>
+<h2>Three palettes for your feed.</h2>
+<p>Tap a palette.</p>
+<div class="stage"><div class="plt" id="plt"><button data-i="0">Linen & oak</button><button data-i="1">Gallery white</button><button data-i="2">Terracotta</button></div><div class="tiles"><div class="tile" id="t0"><b>Post</b><span>Background</span></div><div class="tile" id="t1"><b>Accent</b><span>Headlines</span></div><div class="tile" id="t2"><b>Detail</b><span>Logo + tags</span></div></div><p class="why" id="why"></p><small>Illustrative palettes, made for this proposal.</small></div>
+</section>
+
+<section>
+<div class="k">04 · Where we'd take it</div>
+<h2>Post types we would design.</h2>
+<p>Tap each one to open it.</p>
+<div class="dirs"><div class="dir"><h3>Before / after<span>Carousel</span></h3><div class="more"><p>A swipe from empty room to finished space. Your best sales post.</p></div></div><div class="dir"><h3>Detail close-up<span>Single</span></h3><div class="more"><p>Fabric, handles, lighting. Shows the craft.</p></div></div><div class="dir"><h3>Tip post<span>Carousel</span></h3><div class="more"><p>One simple design tip per week. Builds trust and saves.</p></div></div></div>
+</section>
+
+<section class="proc">
+<div class="k">05 · How we'd run it</div>
+<h2>How we would run it.</h2>
+<div class="steps"><div class="step"><b>Day 1</b><div><h4>Look</h4><p>Fonts, colours and frames for your feed.</p></div></div><div class="step"><b>Days 2-3</b><div><h4>Design</h4><p>The full post set with your photos.</p></div></div><div class="step"><b>Day 4</b><div><h4>Hand over</h4><p>Editable Canva or PSD templates.</p></div></div></div>
+</section>
+
+<section>
+<div class="k">06 · Proof</div>
+<h2>Design work you can look at.</h2>
+<div class="proof"><a href="https://canva.link/2jljwx5sollig56" target="_blank" rel="noopener noreferrer"><b>Design portfolio</b><span>100+ pages of social graphics and carousels</span></a><a href="https://www.behance.net/gallery/259143589" target="_blank" rel="noopener noreferrer"><b>LUMINA</b><span>Serif-led skincare identity and packaging system</span></a><a href="https://www.behance.net/gallery/260406333" target="_blank" rel="noopener noreferrer"><b>MERIDIAN</b><span>Specialty coffee branding, packaging and 3D renders</span></a><a href="https://drive.google.com/drive/folders/1Su5Q7u5woC-3scVFeN3UmfPOwQSmUB1m?usp=drive_link" target="_blank" rel="noopener noreferrer"><b>Video ads</b><span>Short-form ads cut for scroll-stopping retention</span></a></div>
+</section>
+
+<section>
+<div class="k">07 · Investment</div>
+<h2>Inside your budget.</h2>
+<div class="price"><div class="tier main"><div class="k">Post pack</div><div class="amt">$100</div><div class="per">fixed, 4 days</div><ul><li>10 designed posts</li><li>3 carousel templates</li><li>Before / after template</li><li>Editable Canva files</li></ul></div></div>
+<div class="promise">
+<div><b>Guarantee.</b> If a piece misses the brief, it is reworked at no extra cost.</div>
+<div><b>48-hour bonus.</b> Confirm within 48 hours and we add 5 Reels cover templates, free.</div>
+</div>
+</section>
+
+<section class="close">
+<div class="k">The first decision</div>
+<h2>Which <em>platform</em> brings you the most clients right now?</h2>
+<p class="lead" style="margin-top:18px">Reply on Behance and we can start right away.</p>
+<div class="sig">Mavericks Studio · Brand identity, packaging and content</div>
+</section>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('lit')}),{threshold:.6});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+document.querySelectorAll('.dir').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('open')));
+const S=[{"n": "Linen & oak", "c": [["#F3EEE6", "#2E2A25"], ["#B08A5B", "#FFFFFF"], ["#4B5A4A", "#F3EEE6"]], "r": "Linen & oak: soft linen, warm oak and olive. Feels like a calm living room."}, {"n": "Gallery white", "c": [["#FFFFFF", "#1C1C1C"], ["#1C1C1C", "#FFFFFF"], ["#C8B6A6", "#1C1C1C"]], "r": "Gallery white: clean white and black with a clay accent. Lets the rooms speak."}, {"n": "Terracotta", "c": [["#F6E9DF", "#3B2418"], ["#C0653E", "#FFF7F0"], ["#2F4B4F", "#F6E9DF"]], "r": "Terracotta: warm clay with deep teal. Bold and cosy."}];
+function setP(i){const s=S[i];s.c.forEach((c,k)=>{const t=document.getElementById('t'+k);t.style.background=c[0];t.style.color=c[1]});document.getElementById('why').textContent=s.r;document.querySelectorAll('#plt button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))}
+document.querySelectorAll('#plt button').forEach(b=>b.addEventListener('click',()=>setP(+b.dataset.i)));setP(0);
+</script>
+</body>
+</html>
